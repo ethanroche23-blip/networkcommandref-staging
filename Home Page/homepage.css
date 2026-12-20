@@ -1,0 +1,1119 @@
+
+/* ===== cinematic-homepage-v1.css ===== */
+:root{--cin-ink:#f4f8ff;--cin-muted:#abc0d9;--cin-line:rgba(143,190,235,.28);--cin-blue:#45baff;--cin-deep:#021426}
+body{background:#020f1e;color:var(--cin-ink)}.cinematic-header{position:relative;z-index:3;background:rgba(2,15,30,.72)!important;border-bottom:1px solid var(--cin-line)!important;backdrop-filter:blur(12px)}.cinematic-header .brand b{color:var(--cin-blue)}.cinematic-header .topnav a{color:var(--cin-ink)}
+.cinematic-home{position:relative;isolation:isolate;min-height:calc(100vh - 80px);overflow:hidden;background:var(--cin-deep)}.cinematic-home:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/earth-network-background.png') center bottom/cover no-repeat}.cinematic-home:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(2,15,30,.16),rgba(2,15,30,.08) 48%,rgba(2,15,30,.2))}
+.cinematic-hero{max-width:1180px;margin:0 auto;padding:82px 40px 78px;text-align:center}.cinematic-kicker{margin:0 0 25px;color:var(--cin-blue);font:700 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em}.cinematic-hero h1{margin:0;font-size:clamp(58px,8.5vw,116px);line-height:.94;letter-spacing:-.075em;font-weight:760}.cinematic-hero h1 span{color:var(--cin-blue)}.cinematic-lede{margin:32px 0 48px;color:var(--cin-muted);font-size:19px;line-height:1.55}.cinematic-search{display:flex;align-items:center;max-width:890px;margin:0 auto;border:1px solid rgba(147,205,255,.65);border-radius:999px;background:rgba(5,30,53,.6);box-shadow:0 0 35px rgba(35,164,255,.1);padding:4px 10px 4px 28px}.cinematic-search>span{font-size:30px;color:#dff2ff}.cinematic-search input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--cin-ink);font:500 17px inherit;padding:15px 18px}.cinematic-search input::placeholder{color:#a7bed6}.cinematic-search button{border:0;background:transparent;color:var(--cin-blue);font-size:34px;padding:5px 14px;cursor:pointer}.cinematic-paths{max-width:900px;margin:78px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}.cinematic-paths a{display:flex;align-items:flex-start;gap:18px;text-align:left;padding:0 38px;border-right:1px solid var(--cin-line);color:var(--cin-ink);text-decoration:none}.cinematic-paths a:last-child{border-right:0}.path-icon{color:var(--cin-blue);font:34px/1 ui-monospace,monospace}.cinematic-paths strong{display:block;font-size:20px}.cinematic-paths small{display:block;margin-top:9px;color:var(--cin-muted);font-size:14px;line-height:1.45}.cinematic-editable{max-width:1000px;margin:10px auto 0;padding:70px 40px 100px;border-top:1px solid var(--cin-line)}.cinematic-editable h2{max-width:750px;margin:0;font-size:clamp(30px,4vw,54px);line-height:1.02;letter-spacing:-.06em}.cinematic-editable p:last-child{color:var(--cin-muted);line-height:1.6}.cinematic-editable code{color:var(--cin-blue)}.cinematic-footer{position:relative;z-index:2;display:flex;justify-content:space-between;padding:25px 40px 40px;border-top:1px solid var(--cin-line);background:#020f1e;color:var(--cin-muted);font-size:13px}
+[data-theme="light"] body{background:#f5f8fc;color:#122238}[data-theme="light"] .cinematic-header{background:rgba(245,248,252,.82)!important}[data-theme="light"] .cinematic-header .topnav a,[data-theme="light"] .cinematic-header .brand{color:#122238}[data-theme="light"] .cinematic-home{background:#eef4fa}[data-theme="light"] .cinematic-home:before{opacity:.22;filter:saturate(.75)}[data-theme="light"] .cinematic-home:after{background:rgba(245,248,252,.62)}[data-theme="light"] .cinematic-hero h1,[data-theme="light"] .cinematic-paths strong{color:#122238}[data-theme="light"] .cinematic-lede,[data-theme="light"] .cinematic-paths small{color:#51657e}[data-theme="light"] .cinematic-search{background:rgba(255,255,255,.72);border-color:#6c9bc7}[data-theme="light"] .cinematic-search input{color:#122238}[data-theme="light"] .cinematic-footer{background:#f5f8fc;color:#51657e}
+@media(max-width:720px){.desktop-only{display:none}.cinematic-hero{padding:64px 22px 54px}.cinematic-hero h1{font-size:clamp(52px,15vw,84px)}.cinematic-lede{font-size:17px}.cinematic-search{padding-left:18px}.cinematic-search input{font-size:15px;padding-left:10px}.cinematic-paths{display:block;margin-top:55px}.cinematic-paths a{border-right:0;border-bottom:1px solid var(--cin-line);padding:20px 0}.cinematic-paths a:last-child{border-bottom:0}.cinematic-editable{padding:55px 22px 80px}.cinematic-footer{display:block;padding:24px 22px 34px}.cinematic-footer span{display:block;margin-top:8px}}
+
+/* ===== cinematic-empty-fullscreen-v1.css ===== */
+html,body{min-height:100%;margin:0;background:#020f1e}
+body{overflow-x:hidden}
+.cinematic-header{position:fixed!important;top:0;left:0;right:0;background:rgba(2,15,30,.36)!important;border-bottom:1px solid rgba(143,190,235,.28)!important}
+.cinematic-home{min-height:100vh!important;height:100vh!important;margin:0!important;padding:0!important;background:#020f1e!important}
+.cinematic-home:before{position:fixed!important;inset:0!important;background-size:cover!important;background-position:center center!important}
+.cinematic-home:after{position:fixed!important;inset:0!important}
+.cinematic-footer{display:none!important}
+
+/* Keep the cinematic homepage visually identical in both theme modes. */
+html,body{background:#020f1e!important}
+.cinematic-header{background:rgba(2,15,30,.72)!important;border-bottom-color:rgba(143,190,235,.28)!important}
+.cinematic-header .brand,.cinematic-header .topnav a{color:#f4f8ff!important}
+.cinematic-header .brand b{color:#45baff!important}
+.cinematic-home{background:#020f1e!important;color:#f4f8ff!important}
+.cinematic-home:before{opacity:1!important;filter:none!important}
+.cinematic-home:after{background:linear-gradient(180deg,rgba(2,15,30,.16),rgba(2,15,30,.08) 48%,rgba(2,15,30,.2))!important}
+.cinematic-footer{background:#020f1e!important;color:#abc0d9!important}
+
+/* Keep the cinematic homepage visually identical in both theme modes. */
+html,body{background:#020f1e!important}
+.cinematic-header{background:rgba(2,15,30,.72)!important;border-bottom-color:rgba(143,190,235,.28)!important}
+.cinematic-header .brand,.cinematic-header .topnav a{color:#f4f8ff!important}
+.cinematic-header .brand b{color:#45baff!important}
+.cinematic-home{background:#020f1e!important;color:#f4f8ff!important}
+.cinematic-home:before{opacity:1!important;filter:none!important}
+.cinematic-home:after{background:linear-gradient(180deg,rgba(2,15,30,.16),rgba(2,15,30,.08) 48%,rgba(2,15,30,.2))!important}
+.cinematic-footer{background:#020f1e!important;color:#abc0d9!important}
+
+/* ===== cinematic-header-blend-v2.css ===== */
+/* Staging-only cinematic header: transparent over the hero artwork. */
+html body {
+  background: #020f1e !important;
+  background-image: linear-gradient(rgba(2, 15, 30, .08), rgba(2, 15, 30, .18)), url('/earth-network-background.png') !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html body .cinematic-header,
+html[data-theme="light"] body .cinematic-header,
+html[data-theme="dark"] body .cinematic-header {
+  position: absolute !important;
+  inset: 0 0 auto 0 !important;
+  z-index: 20 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body .cinematic-header .brand,
+html body .cinematic-header .brand span,
+html body .cinematic-header .nav-trigger,
+html body .cinematic-header .topnav > a,
+html body .cinematic-header .account-trigger,
+html body .cinematic-header button {
+  color: #f5f9ff !important;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .36) !important;
+}
+
+html body .cinematic-header .brand-mark {
+  background: #176bd6 !important;
+  color: #fff !important;
+  box-shadow: 0 0 24px rgba(55, 169, 255, .22) !important;
+}
+
+html body .cinematic-header .brand b,
+html body .cinematic-header .brand strong,
+html body .cinematic-header .brand .accent {
+  color: #42baff !important;
+}
+
+html body .cinematic-header .nav-trigger {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+html body .cinematic-header .account-trigger,
+html body .cinematic-header button[aria-label*="Account"],
+html body .cinematic-header button[aria-haspopup="menu"] {
+  background: rgba(3, 20, 38, .46) !important;
+  border: 1px solid rgba(164, 210, 247, .42) !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .16) !important;
+}
+
+html body .cinematic-header .nav-dropdown,
+html body .cinematic-header .account-menu {
+  background: rgba(5, 20, 37, .96) !important;
+  border-color: rgba(132, 187, 231, .28) !important;
+}
+
+html body .cinematic-header .nav-dropdown a,
+html body .cinematic-header .account-menu a,
+html body .cinematic-header .account-menu button {
+  color: #f5f9ff !important;
+}
+
+/* Keep the hero image behind the header instead of starting below it. */
+html body:has(.cinematic-home) .cinematic-home {
+  min-height: 100svh !important;
+  padding-top: 0 !important;
+  background: transparent !important;
+}
+
+@media (max-width: 700px) {
+  html body .cinematic-header {
+    padding-inline: 18px !important;
+  }
+}
+
+/* ===== cinematic-account-button-v2.css ===== */
+/* Staging-only account button contrast fix. */
+html body .cinematic-header button:not(.nav-trigger),
+html body .cinematic-header .account-trigger,
+html body .cinematic-header .account-button,
+html body .cinematic-header [aria-label="Account"],
+html body .cinematic-header [aria-label*="Account"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: rgba(4, 22, 42, .82) !important;
+  color: #f7fbff !important;
+  border: 1px solid rgba(171, 215, 247, .55) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22) !important;
+  text-shadow: none !important;
+}
+
+html body .cinematic-header button:not(.nav-trigger) *,
+html body .cinematic-header .account-trigger *,
+html body .cinematic-header .account-button *,
+html body .cinematic-header [aria-label*="Account"] * {
+  color: #f7fbff !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+html body .cinematic-header button:not(.nav-trigger):hover,
+html body .cinematic-header .account-trigger:hover,
+html body .cinematic-header .account-button:hover,
+html body .cinematic-header [aria-label*="Account"]:hover {
+  background: rgba(13, 48, 79, .92) !important;
+  border-color: rgba(111, 199, 255, .9) !important;
+}
+
+/* ===== cinematic-logo-v2.css ===== */
+/* Staging-only replacement logo. */
+html body .cinematic-header .brand {
+  display: block !important;
+  width: 320px !important;
+  height: 80px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: url('/logo-network-command-ref-v2.png?v=2') left center / 320px 80px no-repeat !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+}
+
+html body .cinematic-header .brand > * {
+  visibility: hidden !important;
+}
+
+html body .cinematic-header .brand-mark {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  html body .cinematic-header .brand {
+    width: 236px !important;
+    height: 59px !important;
+    background-size: 236px 59px !important;
+  }
+}
+
+/* ===== cinematic-transparent-logo-v3.css ===== */
+/* Staging-only transparent wordmark. */
+html body .cinematic-header .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 13px !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  font-size: inherit !important;
+  line-height: 1 !important;
+  color: #f5f9ff !important;
+  text-decoration: none !important;
+}
+
+html body .cinematic-header .brand > * {
+  visibility: visible !important;
+}
+
+html body .cinematic-header .brand-mark {
+  display: none !important;
+}
+
+html body .cinematic-header .brand-network-icon {
+  display: inline-flex !important;
+  width: 39px !important;
+  height: 35px !important;
+  flex: 0 0 39px !important;
+}
+
+html body .cinematic-header .brand-network-icon svg {
+  width: 100% !important;
+  height: 100% !important;
+  overflow: visible !important;
+}
+
+html body .cinematic-header .brand-network-icon path {
+  fill: none !important;
+  stroke: #52bfff !important;
+  stroke-width: 2.6 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+html body .cinematic-header .brand-network-icon circle {
+  fill: #52bfff !important;
+  stroke: #d7f2ff !important;
+  stroke-width: 1.2 !important;
+}
+
+html body .cinematic-header .brand-wordmark {
+  color: #f5f9ff !important;
+  font-size: clamp(18px, 1.45vw, 24px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.035em !important;
+  white-space: nowrap !important;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .32) !important;
+}
+
+html body .cinematic-header .brand-wordmark em {
+  color: #52bfff !important;
+  font-style: normal !important;
+}
+
+@media (max-width: 700px) {
+  html body .cinematic-header .brand {
+    gap: 9px !important;
+  }
+
+  html body .cinematic-header .brand-network-icon {
+    width: 31px !important;
+    height: 28px !important;
+    flex-basis: 31px !important;
+  }
+
+  html body .cinematic-header .brand-wordmark {
+    font-size: 16px !important;
+  }
+}
+
+/* ===== centered-hero-v1.css ===== */
+/* Staging homepage: centered, image-free cinematic hero. */
+html body:has(.centered-hero) {
+  min-height: 100svh !important;
+  overflow-x: hidden !important;
+  background-color: #020f1e !important;
+  background-image:
+    radial-gradient(circle at 8% 30%, rgba(42, 174, 255, .95) 0 2px, transparent 3px),
+    radial-gradient(circle at 92% 31%, rgba(42, 174, 255, .95) 0 2px, transparent 3px),
+    radial-gradient(circle at 93% 31%, transparent 0 95px, rgba(32, 126, 202, .23) 96px 97px, transparent 98px),
+    radial-gradient(ellipse at 50% 48%, rgba(14, 67, 111, .27), transparent 58%),
+    linear-gradient(180deg, #031426 0%, #020d1b 100%) !important;
+  background-size: auto, auto, auto, auto, auto !important;
+  background-attachment: fixed !important;
+}
+
+html body:has(.centered-hero) .centered-hero {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  min-height: 100svh !important;
+  box-sizing: border-box !important;
+  padding: 150px 24px 74px !important;
+  background: transparent !important;
+  isolation: isolate !important;
+}
+
+html body:has(.centered-hero) .centered-hero::before,
+html body:has(.centered-hero) .centered-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  width: 70vw !important;
+  height: 1px !important;
+  background: linear-gradient(90deg, transparent, rgba(23, 151, 239, .42), transparent) !important;
+  transform: rotate(18deg) !important;
+  opacity: .75 !important;
+}
+
+html body:has(.centered-hero) .centered-hero::before {
+  top: 27% !important;
+  left: -18% !important;
+}
+
+html body:has(.centered-hero) .centered-hero::after {
+  right: -18% !important;
+  bottom: 28% !important;
+  transform: rotate(-19deg) !important;
+}
+
+html body:has(.centered-hero) .hero-content {
+  width: min(100%, 1080px) !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+
+html body:has(.centered-hero) .hero-kicker {
+  margin: 0 0 22px !important;
+  color: #56bfff !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: .24em !important;
+}
+
+html body:has(.centered-hero) .hero-content h1 {
+  margin: 0 !important;
+  color: #f4f8ff !important;
+  font-size: clamp(52px, 7.2vw, 108px) !important;
+  font-weight: 650 !important;
+  letter-spacing: -.065em !important;
+  line-height: .98 !important;
+  text-wrap: balance !important;
+}
+
+html body:has(.centered-hero) .hero-content h1 span {
+  color: #48baff !important;
+}
+
+html body:has(.centered-hero) .hero-description {
+  margin: 30px auto 0 !important;
+  color: #b7cbe1 !important;
+  font-size: clamp(17px, 1.8vw, 25px) !important;
+  line-height: 1.5 !important;
+  letter-spacing: .01em !important;
+}
+
+html body:has(.centered-hero) .hero-search {
+  display: flex !important;
+  align-items: center !important;
+  width: min(100%, 895px) !important;
+  height: 68px !important;
+  margin: 52px auto 0 !important;
+  padding: 0 18px 0 24px !important;
+  box-sizing: border-box !important;
+  border: 1px solid rgba(106, 190, 247, .74) !important;
+  border-radius: 999px !important;
+  background: rgba(10, 39, 65, .38) !important;
+  box-shadow: 0 0 0 1px rgba(29, 119, 184, .18), 0 14px 50px rgba(0, 0, 0, .2) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+html body:has(.centered-hero) .hero-search-icon {
+  color: #d8efff !important;
+  font-size: 38px !important;
+  line-height: 1 !important;
+  transform: rotate(-20deg) !important;
+}
+
+html body:has(.centered-hero) .hero-search input {
+  min-width: 0 !important;
+  flex: 1 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  padding: 0 18px !important;
+  background: transparent !important;
+  color: #f5f9ff !important;
+  font: inherit !important;
+  font-size: 18px !important;
+}
+
+html body:has(.centered-hero) .hero-search input::placeholder {
+  color: #9ab1c8 !important;
+  opacity: 1 !important;
+}
+
+html body:has(.centered-hero) .hero-search button {
+  border: 0 !important;
+  padding: 5px 4px 8px 16px !important;
+  background: transparent !important;
+  color: #47baff !important;
+  font-size: 38px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+
+@media (max-width: 700px) {
+  html body:has(.centered-hero) .centered-hero {
+    padding: 125px 18px 52px !important;
+  }
+
+  html body:has(.centered-hero) .hero-description {
+    font-size: 17px !important;
+  }
+
+  html body:has(.centered-hero) .desktop-break {
+    display: none !important;
+  }
+
+  html body:has(.centered-hero) .hero-search {
+    height: 60px !important;
+    margin-top: 38px !important;
+  }
+}
+
+/* ===== restore-earth-centered-hero-v2.css ===== */
+/* Restore the Earth/network artwork and center the full hero block. */
+html body:has(.centered-hero) {
+  min-height: 100svh !important;
+  background-color: #020f1e !important;
+  background-image:
+    linear-gradient(rgba(2, 15, 30, .16), rgba(2, 15, 30, .22)),
+    url('/earth-network-background.png') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html body:has(.centered-hero) .centered-hero {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 100svh !important;
+  box-sizing: border-box !important;
+  padding: 0 24px !important;
+  background: transparent !important;
+}
+
+html body:has(.centered-hero) .centered-hero::before,
+html body:has(.centered-hero) .centered-hero::after {
+  display: none !important;
+}
+
+html body:has(.centered-hero) .hero-content {
+  position: absolute !important;
+  top: 52% !important;
+  left: 50% !important;
+  width: min(1080px, calc(100% - 48px)) !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  text-align: center !important;
+}
+
+html body:has(.centered-hero) .hero-kicker,
+html body:has(.centered-hero) .hero-description,
+html body:has(.centered-hero) .hero-search {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+html body:has(.centered-hero) .hero-content h1 {
+  text-align: center !important;
+}
+
+html body:has(.centered-hero) .hero-description {
+  max-width: 900px !important;
+  text-align: center !important;
+}
+
+html body:has(.centered-hero) .hero-search {
+  width: min(895px, 100%) !important;
+}
+
+@media (max-width: 700px) {
+  html body:has(.centered-hero) .hero-content {
+    top: 53% !important;
+    width: calc(100% - 36px) !important;
+  }
+}
+
+/* ===== true-centered-hero-v3.css ===== */
+/* Make the staging homepage hero span the viewport, not the site content column. */
+html body:has(.centered-hero) .centered-hero {
+  display: block !important;
+  position: relative !important;
+  width: 100vw !important;
+  max-width: none !important;
+  min-height: 100svh !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  box-sizing: border-box !important;
+}
+
+html body:has(.centered-hero) .centered-hero .hero-content {
+  position: absolute !important;
+  top: 52% !important;
+  left: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 24px !important;
+  box-sizing: border-box !important;
+  transform: translateY(-50%) !important;
+  text-align: center !important;
+}
+
+html body:has(.centered-hero) .centered-hero .hero-content h1,
+html body:has(.centered-hero) .centered-hero .hero-content p {
+  text-align: center !important;
+}
+
+html body:has(.centered-hero) .centered-hero .hero-search {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+@media (max-width: 700px) {
+  html body:has(.centered-hero) .centered-hero .hero-content {
+    padding: 0 18px !important;
+  }
+}
+
+/* ===== move-hero-up-v4.css ===== */
+/* Move the centered staging hero moderately upward. */
+html body:has(.centered-hero) .centered-hero .hero-content {
+  top: 45% !important;
+}
+
+@media (max-width: 700px) {
+  html body:has(.centered-hero) .centered-hero .hero-content {
+    top: 46% !important;
+  }
+}
+
+/* ===== bottom-navigation-v5.css ===== */
+/* Staging homepage lower navigation and improved vertical balance. */
+html body:has(.centered-hero) .centered-hero .hero-content {
+  top: 37% !important;
+}
+
+html body:has(.centered-hero) .hero-navigation {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 66px !important;
+  z-index: 2 !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: min(1050px, calc(100% - 48px)) !important;
+  transform: translateX(-50%) !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+  min-height: 86px !important;
+  padding: 0 34px !important;
+  border-right: 1px solid rgba(121, 194, 239, .28) !important;
+  color: #f3f8ff !important;
+  text-decoration: none !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item:last-child {
+  border-right: 0 !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item:hover strong {
+  color: #55c2ff !important;
+}
+
+html body:has(.centered-hero) .hero-nav-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 43px !important;
+  min-width: 43px !important;
+  color: #42baff !important;
+  font-size: 36px !important;
+  font-weight: 300 !important;
+  line-height: 1 !important;
+  text-shadow: 0 0 18px rgba(48, 174, 255, .42) !important;
+}
+
+html body:has(.centered-hero) .hero-study-icon {
+  transform: rotate(-28deg) !important;
+  font-size: 46px !important;
+}
+
+html body:has(.centered-hero) .hero-topic-icon {
+  font-size: 46px !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item strong,
+html body:has(.centered-hero) .hero-nav-item small {
+  display: block !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item strong {
+  font-size: 20px !important;
+  font-weight: 650 !important;
+  letter-spacing: -.02em !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item small {
+  margin-top: 8px !important;
+  color: #aec4da !important;
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+}
+
+@media (max-width: 760px) {
+  html body:has(.centered-hero) .centered-hero .hero-content {
+    top: 36% !important;
+  }
+
+  html body:has(.centered-hero) .hero-navigation {
+    bottom: 28px !important;
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+    width: calc(100% - 36px) !important;
+  }
+
+  html body:has(.centered-hero) .hero-nav-item {
+    min-height: 54px !important;
+    padding: 7px 10px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(121, 194, 239, .2) !important;
+  }
+
+  html body:has(.centered-hero) .hero-nav-item:last-child {
+    border-bottom: 0 !important;
+  }
+
+  html body:has(.centered-hero) .hero-nav-item small {
+    margin-top: 3px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* ===== navigation-under-search-v6.css ===== */
+/* Place Commands, Study, and Topics immediately below the search bar. */
+html body:has(.centered-hero) .hero-navigation {
+  top: 66% !important;
+  bottom: auto !important;
+  transform: translateX(-50%) !important;
+}
+
+@media (max-width: 760px) {
+  html body:has(.centered-hero) .hero-navigation {
+    top: auto !important;
+    bottom: 28px !important;
+  }
+}
+
+/* ===== homepage-move-down-v7.css ===== */
+/* Staging homepage: move the complete hero composition slightly downward. */
+html body:has(.centered-hero) .centered-hero .hero-content {
+  top: 40% !important;
+}
+
+html body:has(.centered-hero) .hero-navigation {
+  top: 69% !important;
+}
+
+@media (max-width: 760px) {
+  html body:has(.centered-hero) .centered-hero .hero-content {
+    top: 39% !important;
+  }
+}
+
+/* ===== topic-icons-v9.css ===== */
+/* Staging homepage topic-specific navigation icons. */
+html body:has(.centered-hero) .hero-nav-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  font-size: 0 !important;
+  transform: none !important;
+}
+
+html body:has(.centered-hero) .hero-nav-icon svg {
+  width: 46px !important;
+  height: 46px !important;
+  overflow: visible !important;
+}
+
+html body:has(.centered-hero) .hero-nav-icon svg rect,
+html body:has(.centered-hero) .hero-nav-icon svg circle {
+  fill: none !important;
+  stroke: #42baff !important;
+  stroke-width: 2.5 !important;
+}
+
+html body:has(.centered-hero) .hero-nav-icon svg path {
+  fill: none !important;
+  stroke: #42baff !important;
+  stroke-width: 2.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item:hover .hero-nav-icon svg {
+  filter: drop-shadow(0 0 8px rgba(66, 186, 255, .65)) !important;
+}
+
+@media (max-width: 760px) {
+  html body:has(.centered-hero) .hero-nav-icon {
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+  }
+
+  html body:has(.centered-hero) .hero-nav-icon svg {
+    width: 37px !important;
+    height: 37px !important;
+  }
+}
+
+/* ===== ambient-network-elements-v10.css ===== */
+/* Staging-only ambient networking details for the open hero space. */
+html body:has(.centered-hero) .ambient-network-elements {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+html body:has(.centered-hero) .ambient-node {
+  position: absolute !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #61c9ff !important;
+  box-shadow: 0 0 0 5px rgba(74, 187, 255, .08), 0 0 20px rgba(74, 187, 255, .85) !important;
+}
+
+html body:has(.centered-hero) .ambient-node-one { left: 12% !important; top: 40% !important; }
+html body:has(.centered-hero) .ambient-node-two { right: 13% !important; top: 46% !important; }
+html body:has(.centered-hero) .ambient-node-three { left: 21% !important; bottom: 22% !important; }
+
+html body:has(.centered-hero) .ambient-line {
+  position: absolute !important;
+  height: 1px !important;
+  transform-origin: left center !important;
+  background: linear-gradient(90deg, rgba(53, 174, 241, .5), transparent) !important;
+  opacity: .55 !important;
+}
+
+html body:has(.centered-hero) .ambient-line-one {
+  left: 12% !important;
+  top: 40% !important;
+  width: 34% !important;
+  transform: rotate(-14deg) !important;
+}
+
+html body:has(.centered-hero) .ambient-line-two {
+  right: 13% !important;
+  top: 46% !important;
+  width: 28% !important;
+  transform: rotate(18deg) !important;
+}
+
+html body:has(.centered-hero) .ambient-network-icon {
+  position: absolute !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 58px !important;
+  height: 58px !important;
+  box-sizing: border-box !important;
+  border: 1px solid rgba(68, 183, 247, .35) !important;
+  border-radius: 18px !important;
+  color: rgba(81, 193, 255, .72) !important;
+  font-size: 25px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  opacity: .7 !important;
+  box-shadow: 0 0 30px rgba(35, 139, 211, .08), inset 0 0 22px rgba(35, 139, 211, .05) !important;
+}
+
+html body:has(.centered-hero) .ambient-router-icon { left: 10% !important; top: 52% !important; }
+html body:has(.centered-hero) .ambient-server-icon { right: 9% !important; top: 34% !important; }
+html body:has(.centered-hero) .ambient-terminal-icon { left: 16% !important; bottom: 25% !important; }
+html body:has(.centered-hero) .ambient-shield-icon { right: 15% !important; bottom: 22% !important; }
+
+@media (max-width: 760px) {
+  html body:has(.centered-hero) .ambient-network-icon {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 13px !important;
+    font-size: 19px !important;
+    opacity: .42 !important;
+  }
+
+  html body:has(.centered-hero) .ambient-router-icon { left: 6% !important; top: 42% !important; }
+  html body:has(.centered-hero) .ambient-server-icon { right: 6% !important; top: 40% !important; }
+  html body:has(.centered-hero) .ambient-terminal-icon { left: 7% !important; bottom: 29% !important; }
+  html body:has(.centered-hero) .ambient-shield-icon { right: 7% !important; bottom: 28% !important; }
+}
+
+/* ===== network-art-v11.css ===== */
+/* Restore the requested glowing network-line artwork. */
+html body:has(.centered-hero) .ambient-network-elements {
+  display: none !important;
+}
+
+html body:has(.centered-hero) .network-art-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  opacity: .68 !important;
+  background-image: url('/network-lines-background-v1.png?v=1') !important;
+  background-repeat: no-repeat !important;
+  background-position: left 38% !important;
+  background-size: min(58vw, 760px) auto !important;
+  mix-blend-mode: screen !important;
+}
+
+html body:has(.centered-hero) .network-art-layer::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background-image: url('/network-lines-background-v1.png?v=1') !important;
+  background-repeat: no-repeat !important;
+  background-position: right 61% !important;
+  background-size: min(54vw, 700px) auto !important;
+  opacity: .52 !important;
+  transform: scaleX(-1) !important;
+  mix-blend-mode: screen !important;
+}
+
+html body:has(.centered-hero) .hero-content,
+html body:has(.centered-hero) .hero-navigation {
+  z-index: 2 !important;
+}
+
+@media (max-width: 760px) {
+  html body:has(.centered-hero) .network-art-layer {
+    opacity: .48 !important;
+    background-size: 125vw auto !important;
+    background-position: left 34% !important;
+  }
+
+  html body:has(.centered-hero) .network-art-layer::after {
+    background-size: 120vw auto !important;
+    background-position: right 68% !important;
+    opacity: .38 !important;
+  }
+}
+
+/* ===== network-earth-background-v13.css ===== */
+/* Clean network background with Earth emerging from the lower-right. */
+html body:has(.centered-hero) {
+  background-color: #020f1e !important;
+  background-image:
+    linear-gradient(rgba(2, 15, 30, .08), rgba(2, 15, 30, .1)),
+    url('/staging-network-earth-background-v13.png?v=13') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html body:has(.centered-hero) .network-art-layer,
+html body:has(.centered-hero) .ambient-network-elements {
+  display: none !important;
+}
+
+html body:has(.centered-hero) .centered-hero {
+  background: transparent !important;
+}
+
+html body:has(.centered-hero) .hero-content,
+html body:has(.centered-hero) .hero-navigation {
+  z-index: 3 !important;
+}
+
+/* ===== realistic-earth-network-v14.css ===== */
+/* Staging homepage: realistic Earth with integrated network background. */
+html body:has(.centered-hero) {
+  background-color: #020f1e !important;
+  background-image:
+    linear-gradient(rgba(2, 15, 30, .06), rgba(2, 15, 30, .1)),
+    url('/staging-realistic-earth-network-v14.png?v=14') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html body:has(.centered-hero) .network-art-layer,
+html body:has(.centered-hero) .ambient-network-elements {
+  display: none !important;
+}
+
+html body:has(.centered-hero) .centered-hero {
+  background: transparent !important;
+}
+
+html body:has(.centered-hero) .hero-content,
+html body:has(.centered-hero) .hero-navigation {
+  z-index: 3 !important;
+}
+
+/* ===== reveal-earth-background-v15.css ===== */
+/* Let the generated network/Earth artwork show through the full homepage. */
+html body:has(main.centered-hero) main.cinematic-home.centered-hero,
+html body:has(main.centered-hero) .cinematic-home.centered-hero {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html body:has(main.centered-hero) {
+  min-height: 100svh !important;
+  background-color: #020f1e !important;
+  background-image:
+    linear-gradient(rgba(2, 15, 30, .05), rgba(2, 15, 30, .08)),
+    url('/staging-realistic-earth-network-v14.png?v=14') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html body:has(main.centered-hero) .network-art-layer,
+html body:has(main.centered-hero) .ambient-network-elements {
+  display: none !important;
+}
+
+html body:has(main.centered-hero) .hero-content,
+html body:has(main.centered-hero) .hero-navigation {
+  z-index: 3 !important;
+}
+
+/* Subtle readability wash behind the lower links, not a card or box. */
+html body:has(main.centered-hero) .hero-navigation::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: -20px -42px !important;
+  border-radius: 28px !important;
+  background: linear-gradient(90deg, rgba(2, 15, 30, .48), rgba(2, 15, 30, .08), rgba(2, 15, 30, .48)) !important;
+  filter: blur(10px) !important;
+}
+
+/* ===== home-links-ui-v16.css ===== */
+/* Premium editorial navigation rail for the three homepage destinations. */
+html body:has(.centered-hero) .hero-navigation {
+  position: absolute !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+  padding: 16px 0 !important;
+  border-top: 1px solid rgba(127, 204, 255, .22) !important;
+  border-bottom: 1px solid rgba(127, 204, 255, .22) !important;
+}
+
+html body:has(.centered-hero) .hero-navigation::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: -26px -54px !important;
+  background: linear-gradient(90deg, rgba(2, 15, 30, .72), rgba(2, 15, 30, .2), rgba(2, 15, 30, .72)) !important;
+  filter: blur(16px) !important;
+  pointer-events: none !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 52px 1fr 22px !important;
+  align-items: center !important;
+  gap: 16px !important;
+  min-height: 92px !important;
+  padding: 8px 30px !important;
+  border: 0 !important;
+  border-right: 1px solid rgba(127, 204, 255, .24) !important;
+  color: #f4f8ff !important;
+  text-decoration: none !important;
+  transition: transform .22s ease, background .22s ease !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item:last-child {
+  border-right: 0 !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item::before {
+  position: absolute !important;
+  left: 30px !important;
+  top: -2px !important;
+  color: rgba(92, 194, 255, .72) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .18em !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item:nth-child(1)::before { content: "01" !important; }
+html body:has(.centered-hero) .hero-nav-item:nth-child(2)::before { content: "02" !important; }
+html body:has(.centered-hero) .hero-nav-item:nth-child(3)::before { content: "03" !important; }
+
+html body:has(.centered-hero) .hero-nav-item::after {
+  content: "↗" !important;
+  align-self: center !important;
+  color: #55c2ff !important;
+  font-size: 25px !important;
+  line-height: 1 !important;
+  opacity: .72 !important;
+  transition: transform .22s ease, opacity .22s ease !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item:hover,
+html body:has(.centered-hero) .hero-nav-item:focus-visible {
+  outline: none !important;
+  transform: translateY(-4px) !important;
+  background: linear-gradient(180deg, rgba(37, 134, 196, .12), transparent) !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item:hover::after,
+html body:has(.centered-hero) .hero-nav-item:focus-visible::after {
+  opacity: 1 !important;
+  transform: translate(4px, -4px) !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(91, 194, 255, .75) !important;
+}
+
+html body:has(.centered-hero) .hero-nav-icon {
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  margin-top: 5px !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item strong {
+  display: block !important;
+  color: #f7fbff !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+  transition: color .22s ease !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item:hover strong,
+html body:has(.centered-hero) .hero-nav-item:focus-visible strong {
+  color: #58c3ff !important;
+}
+
+html body:has(.centered-hero) .hero-nav-item small {
+  display: block !important;
+  max-width: 230px !important;
+  margin-top: 7px !important;
+  color: #d2e0ef !important;
+  font-size: 14px !important;
+  line-height: 1.42 !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .65) !important;
+}
+
+@media (max-width: 760px) {
+  html body:has(.centered-hero) .hero-navigation {
+    grid-template-columns: 1fr !important;
+    width: calc(100% - 36px) !important;
+    padding: 7px 0 !important;
+  }
+
+  html body:has(.centered-hero) .hero-nav-item {
+    grid-template-columns: 44px 1fr 20px !important;
+    min-height: 65px !important;
+    padding: 8px 12px 8px 22px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(127, 204, 255, .18) !important;
+  }
+
+  html body:has(.centered-hero) .hero-nav-item:last-child {
+    border-bottom: 0 !important;
+  }
+
+  html body:has(.centered-hero) .hero-nav-item::before {
+    left: 22px !important;
+  }
+
+  html body:has(.centered-hero) .hero-nav-item strong {
+    font-size: 17px !important;
+  }
+
+  html body:has(.centered-hero) .hero-nav-item small {
+    max-width: none !important;
+    margin-top: 3px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* ===== home-links-up-v17.css ===== */
+/* Move the homepage navigation rail slightly above the Earth horizon. */
+html body:has(.centered-hero) .hero-navigation {
+  top: 65% !important;
+}
+
+@media (max-width: 760px) {
+  html body:has(.centered-hero) .hero-navigation {
+    top: auto !important;
+    bottom: 28px !important;
+  }
+}
