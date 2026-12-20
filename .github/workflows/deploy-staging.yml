@@ -1,5 +1,5 @@
 name: Deploy staging website
-      # About pages are published from the About folder
+
 on:
   push:
     branches:
@@ -62,6 +62,9 @@ jobs:
 
           publish about.html \
             "About/about.html"
+
+          publish contact.html \
+            "About/contact.html"
 
           publish privacy.html \
             "About/privacy.html"
@@ -144,6 +147,7 @@ jobs:
           test -f /var/www/staging-networkcommandref/index.html
           test -f /var/www/staging-networkcommandref/styles.css
           test -f /var/www/staging-networkcommandref/about.html
+          test -f /var/www/staging-networkcommandref/contact.html
           test -f /var/www/staging-networkcommandref/privacy.html
           test -f /var/www/staging-networkcommandref/terms.html
           test -f /var/www/staging-networkcommandref/calculators.html
