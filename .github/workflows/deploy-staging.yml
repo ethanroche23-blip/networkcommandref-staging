@@ -13,14 +13,20 @@ jobs:
       - name: Download repository code
         uses: actions/checkout@v4
 
-      - name: Deploy files to staging website
+      - name: Deploy repository files
         run: |
           rsync -a --delete \
             --exclude='.git' \
             --exclude='.github' \
             ./ /var/www/staging-networkcommandref/
 
-      - name: Verify deployment directory
+      - name: Place homepage at website root
+        run: |
+          test -f "Home Page/index.html"
+          cp "Home Page/index.html" \
+            /var/www/staging-networkcommandref/index.html
+
+      - name: Verify deployment
         run: |
           test -f /var/www/staging-networkcommandref/index.html
-          echo "Staging deployment completed"
+          echo "Staging deployment completed successfully"
