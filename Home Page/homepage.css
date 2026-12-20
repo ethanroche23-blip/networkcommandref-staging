@@ -1117,3 +1117,24 @@ html body:has(.centered-hero) .hero-navigation {
     bottom: 28px !important;
   }
 }
+
+/* Universal homepage earth background fix */
+html body {
+  background-color: #020f1e !important;
+  background-image:
+    linear-gradient(rgba(2, 15, 30, .08), rgba(2, 15, 30, .14)),
+    url('/assets/staging-realistic-earth-network-v14.png?v=15') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html body .cinematic-home {
+  background: transparent !important;
+}
+
+html body .cinematic-home::before,
+html body .cinematic-home::after {
+  display: none !important;
+}
