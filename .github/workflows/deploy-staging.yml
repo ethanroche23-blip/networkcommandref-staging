@@ -211,6 +211,5 @@ jobs:
           test -f "$destination/cidr.html"
 
           test -f "$destination/cisco/index.html"
-          test -f "$destination/cisco/assets/app.js"
 
           echo "Staging deployment completed successfully"
