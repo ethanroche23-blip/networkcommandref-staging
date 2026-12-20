@@ -23,6 +23,21 @@ jobs:
             --exclude='.github' \
             ./ /var/www/staging-networkcommandref/
 
+      - name: Publish shared website assets
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          destination="/var/www/staging-networkcommandref"
+
+          rsync -a \
+            "Shared/css/" \
+            "$destination/"
+
+          rsync -a \
+            "Shared/js/" \
+            "$destination/"
+
       - name: Publish homepage assets
         shell: bash
         run: |
@@ -131,7 +146,7 @@ jobs:
           set -Eeuo pipefail
 
           test -f "Vendors/Cisco/index.html"
-          test -f "Vendors/Cisco/app.js"
+          test -f "Vendors/Cisco/assets/app.js"
 
           mkdir -p /var/www/staging-networkcommandref/cisco
 
@@ -144,15 +159,21 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          test -f /var/www/staging-networkcommandref/index.html
-          test -f /var/www/staging-networkcommandref/styles.css
-          test -f /var/www/staging-networkcommandref/about.html
-          test -f /var/www/staging-networkcommandref/contact.html
-          test -f /var/www/staging-networkcommandref/privacy.html
-          test -f /var/www/staging-networkcommandref/terms.html
-          test -f /var/www/staging-networkcommandref/calculators.html
-          test -f /var/www/staging-networkcommandref/cidr.html
-          test -f /var/www/staging-networkcommandref/cisco/index.html
-          test -f /var/www/staging-networkcommandref/cisco/app.js
+          destination="/var/www/staging-networkcommandref"
+
+          test -f "$destination/index.html"
+          test -f "$destination/styles.css"
+          test -f "$destination/site-ui.css"
+          test -f "$destination/site-ui.js"
+          test -f "$destination/site-header.js"
+          test -f "$destination/app.js"
+          test -f "$destination/about.html"
+          test -f "$destination/contact.html"
+          test -f "$destination/privacy.html"
+          test -f "$destination/terms.html"
+          test -f "$destination/calculators.html"
+          test -f "$destination/cidr.html"
+          test -f "$destination/cisco/index.html"
+          test -f "$destination/cisco/assets/app.js"
 
           echo "Staging deployment completed successfully"
