@@ -1,0 +1,64 @@
+/* Restore the Earth/network artwork and center the full hero block. */
+html body:has(.centered-hero) {
+  min-height: 100svh !important;
+  background-color: #020f1e !important;
+  background-image:
+    linear-gradient(rgba(2, 15, 30, .16), rgba(2, 15, 30, .22)),
+    url('/earth-network-background.png') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html body:has(.centered-hero) .centered-hero {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 100svh !important;
+  box-sizing: border-box !important;
+  padding: 0 24px !important;
+  background: transparent !important;
+}
+
+html body:has(.centered-hero) .centered-hero::before,
+html body:has(.centered-hero) .centered-hero::after {
+  display: none !important;
+}
+
+html body:has(.centered-hero) .hero-content {
+  position: absolute !important;
+  top: 52% !important;
+  left: 50% !important;
+  width: min(1080px, calc(100% - 48px)) !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  text-align: center !important;
+}
+
+html body:has(.centered-hero) .hero-kicker,
+html body:has(.centered-hero) .hero-description,
+html body:has(.centered-hero) .hero-search {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+html body:has(.centered-hero) .hero-content h1 {
+  text-align: center !important;
+}
+
+html body:has(.centered-hero) .hero-description {
+  max-width: 900px !important;
+  text-align: center !important;
+}
+
+html body:has(.centered-hero) .hero-search {
+  width: min(895px, 100%) !important;
+}
+
+@media (max-width: 700px) {
+  html body:has(.centered-hero) .hero-content {
+    top: 53% !important;
+    width: calc(100% - 36px) !important;
+  }
+}

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script id="ncr-theme-init">
+(function () {
+  try {
+    var theme = "";
+
+    var cookies = document.cookie.split("; ");
+
+    for (var i = 0; i < cookies.length; i++) {
+      if (cookies[i].indexOf("ncr_theme=") === 0) {
+        theme = cookies[i].split("=")[1];
+        break;
+      }
+    }
+
+    if (!theme) {
+      try {
+        theme = localStorage.getItem("ncr_theme") || "";
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      try {
+        for (var j = 0; j < localStorage.length; j++) {
+          var key = localStorage.key(j);
+
+          if (key && key.indexOf("ncr_theme_user_") === 0) {
+            theme = localStorage.getItem(key) || "";
+            break;
+          }
+        }
+
+        if (!theme && localStorage.getItem("ccst-dark-mode") === "true") {
+          theme = "dark";
+        }
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      for (var k = 0; k < cookies.length; k++) {
+        if (cookies[k].indexOf("ncr_theme_user_") === 0) {
+          theme = cookies[k].split("=")[1];
+          break;
+        }
+      }
+    }
+
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+      );
+    }
+  } catch (error) {}
+})();
+</script>
+
+<style id="ncr-theme-critical">
+html[data-theme="dark"],
+html.dark-mode {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #131f31;
+  --panel2: #1b2b42;
+  --text: #eef5ff;
+  --muted: #aebbd0;
+  --line: #30445e;
+  --accent: #62a5ff;
+}
+
+html[data-theme="dark"] body,
+html.dark-mode body {
+  background: #0b1220 !important;
+  color: #eef5ff !important;
+}
+
+html[data-theme="dark"] .topbar,
+html.dark-mode .topbar {
+  background: #101a2b !important;
+  border-color: #30445e !important;
+  color: #eef5ff !important;
+}
+</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIDR Range Calculator · Network Command Ref</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site-ui.css?v=20261218-22">
+<style>
+.tool-page{max-width:900px;margin:auto;padding:80px 24px}
+.tool-page h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.06em}
+.tool-page p{color:var(--muted);font-size:18px}
+.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:30px}
+.tool-form{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.tool-form label{display:grid;gap:7px;font-weight:700}
+.tool-form input{padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit}
+.tool-form button{padding:13px 18px;border:0;border-radius:8px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.result{padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.result small{display:block;color:var(--muted);margin-bottom:6px}
+.result code{color:var(--text);word-break:break-word}
+.error{color:#c0392b;font-weight:700;min-height:24px}
+@media(max-width:700px){.tool-form,.results{grid-template-columns:1fr}}
+</style>
+    <link rel="stylesheet" href="/calculator-shared-header-v7.css?v=exact-header-v4">
+    <link rel="stylesheet" href="/staging-calculator-header-exact-v1.css?v=nav-arrows-v13">
+</head>
+<body class="staging-calculator-page">  <header class="topbar cinematic-header">
+    <a class="brand" href="https://design.ethanhomelab.com" aria-label="Network Command Reference"><span class="brand-network-icon" aria-hidden="true">
+<svg viewBox="0 0 48 42" role="img" focusable="false">
+<path d="M24 7 8 34M24 7l16 27M8 34h32" />
+<circle cx="24" cy="7" r="5" />
+<circle cx="8" cy="34" r="5" />
+<circle cx="40" cy="34" r="5" />
+</svg>
+</span>
+<span class="brand-wordmark">Network Command <em>Reference</em></span>
+</a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="/cisco/">Commands</a>
+      <a href="/ccna/">Study</a>
+      <a href="/subnet.html">Topics</a>
+      <a href="https://about.networkcommandref.com/">About</a>
+    </nav>
+  </header>
+    
+
+<main class="tool-page">
+<p class="eyebrow">NETWORKING TOOLS</p>
+<h1>CIDR range calculator.</h1>
+<p>Enter an IPv4 or IPv6 CIDR network to calculate its address range and usable hosts.</p>
+
+<section class="tool-card">
+<div class="tool-form">
+<label>CIDR network
+<input id="cidr" value="192.168.10.0/24" placeholder="192.168.10.0/24 or 2001:db8::/64">
+</label>
+<button id="calculate" type="button">Calculate</button>
+</div>
+
+<p id="error" class="error"></p>
+<div id="results" class="results"></div>
+</section>
+
+<section class="tool-card tool-info">
+<h2>What CIDR notation means</h2>
+
+<p>
+CIDR stands for Classless Inter-Domain Routing. CIDR notation combines an IPv4
+network address with a prefix length, such as <code>192.168.10.0/24</code>.
+The prefix length identifies how many bits belong to the network portion.
+</p>
+
+<h2>What the CIDR range calculator shows</h2>
+
+<p>
+Enter a CIDR network to determine its starting address, ending address, total
+number of addresses, and other useful network information. This helps with
+address planning, documentation, routing, and troubleshooting.
+</p>
+
+<h2>Common CIDR examples</h2>
+
+<ul>
+<li><code>10.0.0.0/8</code> provides 16,777,216 IPv4 addresses.</li>
+<li><code>172.16.0.0/12</code> provides 1,048,576 IPv4 addresses.</li>
+<li><code>192.168.1.0/24</code> provides 256 IPv4 addresses.</li>
+<li><code>192.168.1.0/30</code> provides 4 IPv4 addresses.</li>
+</ul>
+
+<h2>CIDR and subnet masks</h2>
+
+<p>
+A CIDR prefix can also be written as a dotted-decimal subnet mask. For example,
+<code>/24</code> is equivalent to <code>255.255.255.0</code>, and <code>/16</code>
+is equivalent to <code>255.255.0.0</code>.
+</p>
+
+<h2>Why CIDR is useful</h2>
+
+<p>
+CIDR allows networks to be sized more efficiently than the older class-based
+addressing system. It is used in routing tables, firewall rules, cloud
+networks, VPNs, and local network design.
+</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>What is the difference between a network address and a host address?</h3>
+<p>
+The network address identifies the subnet itself. Host addresses identify
+individual devices within that subnet.
+</p>
+
+<h3>What does a larger prefix mean?</h3>
+<p>
+A larger prefix, such as <code>/28</code> instead of <code>/24</code>, allocates
+fewer addresses to the network because more bits are reserved for the network
+portion.
+</p>
+
+<h3>Should the CIDR address be aligned to the prefix?</h3>
+<p>
+Yes. A valid network address must begin on the correct boundary for its prefix.
+The calculator can help identify the actual network boundary when an address
+inside the range is entered.
+</p>
+</section>
+
+</main>
+
+<footer id="about"><span>Network Command Ref</span><span>Practical networking tools and references.</span></footer>
+
+<script src="/auth.js?v=20261217-5"></script>
+
+
+
+<script>
+const input = document.getElementById("cidr");
+const button = document.getElementById("calculate");
+const errorBox = document.getElementById("error");
+const resultsBox = document.getElementById("results");
+
+function show(data) {
+  resultsBox.innerHTML = "";
+  for (const [label, value] of Object.entries(data)) {
+    const item = document.createElement("div");
+    item.className = "result";
+
+    const title = document.createElement("small");
+    title.textContent = label;
+
+    const valueBox = document.createElement("code");
+    valueBox.textContent = value;
+
+    item.append(title, valueBox);
+    resultsBox.appendChild(item);
+  }
+}
+
+function ipv4(value) {
+  const parts = value.split(".");
+  if (parts.length !== 4 || parts.some(x => !/^\d+$/.test(x) || Number(x) > 255)) {
+    throw Error("Enter a valid IPv4 CIDR network.");
+  }
+  return parts.reduce((n, x) => (n << 8n) + BigInt(x), 0n);
+}
+
+function ipv4Text(value) {
+  return [24n,16n,8n,0n].map(x => Number((value >> x) & 255n)).join(".");
+}
+
+function ipv6(value) {
+  const groups = value.toLowerCase().split("::");
+  if (groups.length > 2) throw Error("Enter a valid IPv6 CIDR network.");
+
+  const left = groups[0] ? groups[0].split(":") : [];
+  const right = groups[1] ? groups[1].split(":") : [];
+  const missing = 8 - left.length - right.length;
+
+  if (missing < 0 || (groups.length === 1 && missing !== 0)) {
+    throw Error("Enter a valid IPv6 CIDR network.");
+  }
+
+  const all = [...left, ...Array(missing).fill("0"), ...right];
+
+  if (all.length !== 8 || all.some(x => !/^[0-9a-f]{1,4}$/.test(x))) {
+    throw Error("Enter a valid IPv6 CIDR network.");
+  }
+
+  return all.reduce((n, x) => (n << 16n) + BigInt("0x" + x), 0n);
+}
+
+function ipv6Text(value) {
+  return Array.from({length:8}, (_, i) =>
+    (value >> BigInt((7 - i) * 16) & 65535n).toString(16)
+  ).join(":");
+}
+
+function calculate() {
+  try {
+    errorBox.textContent = "";
+    resultsBox.innerHTML = "";
+
+    const value = input.value.trim();
+    const slash = value.lastIndexOf("/");
+    if (slash < 1) throw Error("Enter a CIDR network such as 192.168.10.0/24.");
+
+    const address = value.slice(0, slash);
+    const prefix = Number(value.slice(slash + 1));
+
+    if (address.includes(":")) {
+      if (!Number.isInteger(prefix) || prefix < 0 || prefix > 128) {
+        throw Error("IPv6 prefix must be between /0 and /128.");
+      }
+
+      const bits = 128n;
+      const hostBits = bits - BigInt(prefix);
+      const mask = prefix === 0 ? 0n : ((1n << BigInt(prefix)) - 1n) << hostBits;
+      const network = ipv6(address) & mask;
+      const last = network + (1n << hostBits) - 1n;
+
+      show({
+        "Network prefix": ipv6Text(network) + "/" + prefix,
+        "First address": ipv6Text(network),
+        "Last address": ipv6Text(last),
+        "Address count": "2^" + hostBits
+      });
+    } else {
+      if (!Number.isInteger(prefix) || prefix < 0 || prefix > 32) {
+        throw Error("IPv4 prefix must be between /0 and /32.");
+      }
+
+      const hostBits = 32 - prefix;
+      const mask = prefix === 0 ? 0n : ((1n << BigInt(prefix)) - 1n) << BigInt(hostBits);
+      const network = ipv4(address) & mask;
+      const last = network + (1n << BigInt(hostBits)) - 1n;
+      const total = 1n << BigInt(hostBits);
+      const usable = total > 2n ? total - 2n : total;
+
+      show({
+        "Network": ipv4Text(network) + "/" + prefix,
+        "Subnet mask": ipv4Text(mask),
+        "First address": ipv4Text(network),
+        "Last address": ipv4Text(last),
+        "Broadcast": ipv4Text(last),
+        "Total addresses": total.toString(),
+        "Usable addresses": usable.toString()
+      });
+    }
+  } catch (err) {
+    errorBox.textContent = err.message;
+    resultsBox.innerHTML = "";
+  }
+}
+
+button.addEventListener("click", calculate);
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter") calculate();
+});
+
+calculate();
+</script>
+
+
+<script src="/site-ui.js?v=20261217-19"></script>
+<script src="/site-header.js?v=20261218-v20"></script>
+<script src="/staging-logo-link-fix-v20.js?v=20"></script>
+<script src="/staging-topnav-destinations-v25.js?v=28"></script>
+<script src="/staging-remove-fortinet-v29.js?v=29"></script>
+<script src="/staging-shared-brand-v1.js?v=3"></script>
+<script id="staging-final-dropdown-destinations-v23">
+(function () {
+  var destinations = {
+    "IPv4 & IPv6 Subnet Calculator": "/subnet.html",
+    "Wildcard Mask Calculator": "/wildcard.html",
+    "CIDR Range Calculator": "/cidr.html",
+    "VLSM Calculator": "/vlsm.html",
+    "Subnet Comparison Tool": "/compare.html",
+    "IPv6 Compressor / Expander": "/ipv6.html",
+    "IPv4 Binary Calculator": "/binary.html",
+    "VLAN Calculator": "/vlan.html",
+    "Bandwidth Calculator": "/bandwidth.html",
+    "TCP / UDP Port Reference": "/ports.html",
+    "Cisco ACL Calculator": "/acl.html"
+  };
+  function fixDropdownLinks() {
+    document.querySelectorAll("header .nav-dropdown a").forEach(function (link) {
+      var label = (link.textContent || "").replace(/\s+/g, " ").trim();
+      Object.keys(destinations).forEach(function (name) {
+        if (label === name) link.href = "https://design.ethanhomelab.com" + destinations[name];
+      });
+    });
+  }
+  fixDropdownLinks();
+  document.addEventListener("DOMContentLoaded", fixDropdownLinks);
+  window.addEventListener("load", fixDropdownLinks);
+  new MutationObserver(fixDropdownLinks).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script id="ncr-theme-init">
+(function () {
+  try {
+    var theme = "";
+
+    var cookies = document.cookie.split("; ");
+
+    for (var i = 0; i < cookies.length; i++) {
+      if (cookies[i].indexOf("ncr_theme=") === 0) {
+        theme = cookies[i].split("=")[1];
+        break;
+      }
+    }
+
+    if (!theme) {
+      try {
+        theme = localStorage.getItem("ncr_theme") || "";
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      try {
+        for (var j = 0; j < localStorage.length; j++) {
+          var key = localStorage.key(j);
+
+          if (key && key.indexOf("ncr_theme_user_") === 0) {
+            theme = localStorage.getItem(key) || "";
+            break;
+          }
+        }
+
+        if (!theme && localStorage.getItem("ccst-dark-mode") === "true") {
+          theme = "dark";
+        }
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      for (var k = 0; k < cookies.length; k++) {
+        if (cookies[k].indexOf("ncr_theme_user_") === 0) {
+          theme = cookies[k].split("=")[1];
+          break;
+        }
+      }
+    }
+
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+      );
+    }
+  } catch (error) {}
+})();
+</script>
+
+<style id="ncr-theme-critical">
+html[data-theme="dark"],
+html.dark-mode {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #131f31;
+  --panel2: #1b2b42;
+  --text: #eef5ff;
+  --muted: #aebbd0;
+  --line: #30445e;
+  --accent: #62a5ff;
+}
+
+html[data-theme="dark"] body,
+html.dark-mode body {
+  background: #0b1220 !important;
+  color: #eef5ff !important;
+}
+
+html[data-theme="dark"] .topbar,
+html.dark-mode .topbar {
+  background: #101a2b !important;
+  border-color: #30445e !important;
+  color: #eef5ff !important;
+}
+</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLSM Calculator · Network Command Ref</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site-ui.css?v=20261218-22">
+<style>
+.tool-page{max-width:1000px;margin:auto;padding:80px 24px}
+.tool-page h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.06em}
+.tool-page p{color:var(--muted);font-size:18px}
+.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:30px}
+.tool-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.tool-form label{display:grid;gap:7px;font-weight:700}
+.tool-form input{padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit}
+.tool-form button{padding:13px 18px;border:0;border-radius:8px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+.results{margin-top:22px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-size:13px}
+.error{color:#c0392b;font-weight:700;min-height:24px}
+@media(max-width:700px){.tool-form{grid-template-columns:1fr}th,td{font-size:13px}}
+</style>
+    <link rel="stylesheet" href="/calculator-shared-header-v7.css?v=exact-header-v4">
+    <link rel="stylesheet" href="/staging-calculator-header-exact-v1.css?v=nav-arrows-v13">
+</head>
+<body class="staging-calculator-page">  <header class="topbar cinematic-header">
+    <a class="brand" href="https://design.ethanhomelab.com" aria-label="Network Command Reference"><span class="brand-network-icon" aria-hidden="true">
+<svg viewBox="0 0 48 42" role="img" focusable="false">
+<path d="M24 7 8 34M24 7l16 27M8 34h32" />
+<circle cx="24" cy="7" r="5" />
+<circle cx="8" cy="34" r="5" />
+<circle cx="40" cy="34" r="5" />
+</svg>
+</span>
+<span class="brand-wordmark">Network Command <em>Reference</em></span>
+</a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="/cisco/">Commands</a>
+      <a href="/ccna/">Study</a>
+      <a href="/subnet.html">Topics</a>
+      <a href="https://about.networkcommandref.com/">About</a>
+    </nav>
+  </header>
+    
+
+<main class="tool-page">
+<p class="eyebrow">NETWORKING TOOLS</p>
+<h1>VLSM calculator.</h1>
+<p>Divide an IPv4 network into efficient variable-length subnets.</p>
+
+<section class="tool-card">
+<div class="tool-form">
+<label>Base network
+<input id="network" value="192.168.10.0/24">
+</label>
+<label>Host requirements
+<input id="hosts" value="100, 50, 20, 10" placeholder="100, 50, 20, 10">
+</label>
+<button id="calculate" type="button">Calculate</button>
+</div>
+
+<p id="error" class="error"></p>
+<div id="results" class="results"></div>
+</section>
+
+<section class="tool-card tool-info">
+<h2>How VLSM works</h2>
+<p>
+Variable Length Subnet Masking allows different subnet sizes to be created
+within one larger network. This helps allocate addresses efficiently based on
+the number of hosts each segment requires.
+</p>
+<h2>VLSM planning steps</h2>
+<ol>
+<li>List the required networks from largest to smallest.</li>
+<li>Choose a subnet size that meets each host requirement.</li>
+<li>Assign each subnet on the correct address boundary.</li>
+<li>Confirm that the ranges do not overlap.</li>
+</ol>
+<h2>Common uses</h2>
+<p>
+VLSM is useful for branch networks, point-to-point links, server segments,
+wireless networks, and other designs where every subnet does not require the
+same number of addresses.
+</p>
+<h2>Frequently asked questions</h2>
+<h3>Why should requirements be sorted largest first?</h3>
+<p>
+Assigning the largest networks first helps prevent address gaps and makes it
+easier to allocate the remaining address space correctly.
+</p>
+<h3>Can VLSM subnets overlap?</h3>
+<p>
+No. Every subnet must have its own non-overlapping address range.
+</p>
+</section>
+
+</main>
+
+<footer id="about"><span>Network Command Ref</span><span>Practical networking tools and references.</span></footer>
+
+<script src="/auth.js?v=20261217-5"></script>
+
+
+
+<script>
+const networkInput = document.getElementById("network");
+const hostsInput = document.getElementById("hosts");
+const calculateButton = document.getElementById("calculate");
+const errorBox = document.getElementById("error");
+const resultsBox = document.getElementById("results");
+
+function ipToNumber(value) {
+  const parts = value.split(".");
+  if (parts.length !== 4 || parts.some(x => !/^\d+$/.test(x) || Number(x) > 255)) {
+    throw Error("Enter a valid IPv4 network.");
+  }
+  return parts.reduce((n, x) => (n << 8n) + BigInt(x), 0n);
+}
+
+function numberToIp(value) {
+  return [24n,16n,8n,0n].map(bits =>
+    Number((value >> bits) & 255n)
+  ).join(".");
+}
+
+function maskToText(prefix) {
+  const mask = prefix === 0 ? 0n : ((1n << BigInt(prefix)) - 1n) << BigInt(32 - prefix);
+  return numberToIp(mask);
+}
+
+function calculate() {
+  try {
+    errorBox.textContent = "";
+    resultsBox.innerHTML = "";
+
+    const value = networkInput.value.trim();
+    const slash = value.lastIndexOf("/");
+    if (slash < 1) throw Error("Enter a network such as 192.168.10.0/24.");
+
+    const baseAddress = ipToNumber(value.slice(0, slash));
+    const basePrefix = Number(value.slice(slash + 1));
+
+    if (!Number.isInteger(basePrefix) || basePrefix < 0 || basePrefix > 30) {
+      throw Error("Base network prefix must be between /0 and /30.");
+    }
+
+    const baseSize = 1n << BigInt(32 - basePrefix);
+    const baseNetwork = baseAddress & (((1n << BigInt(basePrefix)) - 1n) << BigInt(32 - basePrefix));
+
+    const requested = hostsInput.value
+      .split(/[,\n ]+/)
+      .filter(Boolean)
+      .map(Number);
+
+    if (!requested.length || requested.some(x => !Number.isInteger(x) || x < 1)) {
+      throw Error("Enter positive host requirements separated by commas.");
+    }
+
+    const sorted = [...requested].sort((a,b) => b-a);
+    let current = baseNetwork;
+    const rows = [];
+
+    for (const hosts of sorted) {
+      const prefix = Math.min(30, 32 - Math.ceil(Math.log2(hosts + 2)));
+      const size = 1n << BigInt(32 - prefix);
+      const broadcast = current + size - 1n;
+
+      if (broadcast >= baseNetwork + baseSize) {
+        throw Error("The requested subnets do not fit inside the base network.");
+      }
+
+      rows.push({
+        hosts,
+        network: numberToIp(current) + "/" + prefix,
+        mask: maskToText(prefix),
+        first: numberToIp(current + 1n),
+        last: numberToIp(broadcast - 1n),
+        broadcast: numberToIp(broadcast),
+        available: Number(size - 2n)
+      });
+
+      current = broadcast + 1n;
+    }
+
+    const table = document.createElement("table");
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>Requested hosts</th>
+          <th>Network</th>
+          <th>Subnet mask</th>
+          <th>First usable</th>
+          <th>Last usable</th>
+          <th>Broadcast</th>
+          <th>Available</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+
+    const body = table.querySelector("tbody");
+
+    for (const row of rows) {
+      const tr = document.createElement("tr");
+      for (const value of Object.values(row)) {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      }
+      body.appendChild(tr);
+    }
+
+    resultsBox.appendChild(table);
+  } catch (err) {
+    errorBox.textContent = err.message;
+  }
+}
+
+calculateButton.addEventListener("click", calculate);
+networkInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") calculate();
+});
+hostsInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") calculate();
+});
+
+calculate();
+</script>
+
+
+<script src="/site-ui.js?v=20261217-19"></script>
+<script src="/site-header.js?v=20261218-v20"></script>
+<script src="/staging-logo-link-fix-v20.js?v=20"></script>
+<script src="/staging-topnav-destinations-v25.js?v=28"></script>
+<script src="/staging-remove-fortinet-v29.js?v=29"></script>
+<script src="/staging-shared-brand-v1.js?v=3"></script>
+<script id="staging-final-dropdown-destinations-v23">
+(function () {
+  var destinations = {
+    "IPv4 & IPv6 Subnet Calculator": "/subnet.html",
+    "Wildcard Mask Calculator": "/wildcard.html",
+    "CIDR Range Calculator": "/cidr.html",
+    "VLSM Calculator": "/vlsm.html",
+    "Subnet Comparison Tool": "/compare.html",
+    "IPv6 Compressor / Expander": "/ipv6.html",
+    "IPv4 Binary Calculator": "/binary.html",
+    "VLAN Calculator": "/vlan.html",
+    "Bandwidth Calculator": "/bandwidth.html",
+    "TCP / UDP Port Reference": "/ports.html",
+    "Cisco ACL Calculator": "/acl.html"
+  };
+  function fixDropdownLinks() {
+    document.querySelectorAll("header .nav-dropdown a").forEach(function (link) {
+      var label = (link.textContent || "").replace(/\s+/g, " ").trim();
+      Object.keys(destinations).forEach(function (name) {
+        if (label === name) link.href = "https://design.ethanhomelab.com" + destinations[name];
+      });
+    });
+  }
+  fixDropdownLinks();
+  document.addEventListener("DOMContentLoaded", fixDropdownLinks);
+  window.addEventListener("load", fixDropdownLinks);
+  new MutationObserver(fixDropdownLinks).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+</body>
+</html>

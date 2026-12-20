@@ -1,0 +1,40 @@
+/* Let the generated network/Earth artwork show through the full homepage. */
+html body:has(main.centered-hero) main.cinematic-home.centered-hero,
+html body:has(main.centered-hero) .cinematic-home.centered-hero {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html body:has(main.centered-hero) {
+  min-height: 100svh !important;
+  background-color: #020f1e !important;
+  background-image:
+    linear-gradient(rgba(2, 15, 30, .05), rgba(2, 15, 30, .08)),
+    url('/staging-realistic-earth-network-v14.png?v=14') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html body:has(main.centered-hero) .network-art-layer,
+html body:has(main.centered-hero) .ambient-network-elements {
+  display: none !important;
+}
+
+html body:has(main.centered-hero) .hero-content,
+html body:has(main.centered-hero) .hero-navigation {
+  z-index: 3 !important;
+}
+
+/* Subtle readability wash behind the lower links, not a card or box. */
+html body:has(main.centered-hero) .hero-navigation::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: -20px -42px !important;
+  border-radius: 28px !important;
+  background: linear-gradient(90deg, rgba(2, 15, 30, .48), rgba(2, 15, 30, .08), rgba(2, 15, 30, .48)) !important;
+  filter: blur(10px) !important;
+}

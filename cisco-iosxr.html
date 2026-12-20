@@ -1,0 +1,116 @@
+<!doctype html><html><head>
+<script id="ncr-theme-init">
+(function () {
+  try {
+    var theme = "";
+
+    var cookies = document.cookie.split("; ");
+
+    for (var i = 0; i < cookies.length; i++) {
+      if (cookies[i].indexOf("ncr_theme=") === 0) {
+        theme = cookies[i].split("=")[1];
+        break;
+      }
+    }
+
+    if (!theme) {
+      try {
+        theme = localStorage.getItem("ncr_theme") || "";
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      try {
+        for (var j = 0; j < localStorage.length; j++) {
+          var key = localStorage.key(j);
+
+          if (key && key.indexOf("ncr_theme_user_") === 0) {
+            theme = localStorage.getItem(key) || "";
+            break;
+          }
+        }
+
+        if (!theme && localStorage.getItem("ccst-dark-mode") === "true") {
+          theme = "dark";
+        }
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      for (var k = 0; k < cookies.length; k++) {
+        if (cookies[k].indexOf("ncr_theme_user_") === 0) {
+          theme = cookies[k].split("=")[1];
+          break;
+        }
+      }
+    }
+
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+      );
+    }
+  } catch (error) {}
+})();
+</script>
+
+<style id="ncr-theme-critical">
+html[data-theme="dark"],
+html.dark-mode {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #131f31;
+  --panel2: #1b2b42;
+  --text: #eef5ff;
+  --muted: #aebbd0;
+  --line: #30445e;
+  --accent: #62a5ff;
+}
+
+html[data-theme="dark"] body,
+html.dark-mode body {
+  background: #0b1220 !important;
+  color: #eef5ff !important;
+}
+
+html[data-theme="dark"] .topbar,
+html.dark-mode .topbar {
+  background: #101a2b !important;
+  border-color: #30445e !important;
+  color: #eef5ff !important;
+}
+</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cisco IOS XR · Network Command Ref</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="/site-ui.css?v=20261218-22">
+<link rel="stylesheet" href="/staging-redesign-v1.css?v=2">
+<link rel="stylesheet" href="/staging-redesign-v2.css?v=1">
+<link rel="stylesheet" href="/staging-premium-v3.css?v=1">
+</head><body><header class="topbar">
+<a class="brand" href="https://networkcommandref.com/">
+<span class="brand-mark">N</span>
+<span>Network Command Ref</span>
+</a>
+<nav class="topnav" aria-label="Primary navigation">
+<div class="nav-menu">
+<button class="nav-trigger" type="button">Vendors <span>⌄</span></button>
+<div class="nav-dropdown">
+<a href="https://cisco.networkcommandref.com/">Cisco</a>
+<span class="menu-disabled">Fortinet</span>
+</div>
+</div>
+<div class="nav-menu">
+<button class="nav-trigger" type="button">Certifications <span>⌄</span></button>
+<div class="nav-dropdown">
+<span class="menu-disabled">Cisco Certifications</span>
+<a href="https://ccst.networkcommandref.com/">CCST</a>
+<a href="https://ccna.networkcommandref.com/">CCNA</a>
+</div>
+</div>
+<a href="https://networkcommandref.com/#about">About</a>
+</nav>
+</header><main class="docs-layout"><aside class="sidebar"><p class="eyebrow">CISCO</p><h2>IOS XR</h2><a href="#interface">Interfaces</a><a href="#routing">Routing</a><a href="#verify">Verification</a></aside><article class="doc"><p class="eyebrow">CISCO IOS XR</p><h1>Service-provider references</h1><p class="lead">IOS XR uses a candidate configuration model; changes normally require commit.</p><section class="doc-section" id="interface"><h2>Interface</h2><div class="code-wrap"><button class="copy" data-copy="xr-if">Copy</button><pre id="xr-if">configure<br>interface GigabitEthernet0/0/0/0<br> ipv4 address 203.0.113.2 255.255.255.252<br> no shutdown<br>commit</pre></div></section><section class="doc-section" id="routing"><h2>OSPF and BGP verification</h2><div class="code-wrap"><button class="copy" data-copy="xr-routing">Copy</button><pre id="xr-routing">show ospf neighbor<br>show bgp summary<br>show bgp ipv4 unicast<br>show route<br>show configuration commit list</pre></div></section><section class="doc-section" id="verify"><h2>Verification</h2><div class="code-wrap"><button class="copy" data-copy="xr-verify">Copy</button><pre id="xr-verify">show version<br>show platform<br>show interfaces brief</pre></div></section></article></main><script src="app.js"></script><script src="/auth.js?v=20261217-5"></script>
+<script src="/site-ui.js?v=20261218-21"></script>
+<script src="/site-header.js?v=20261218-16"></script>
+<script src="/staging-shared-brand-v1.js?v=3"></script>
+</body></html>

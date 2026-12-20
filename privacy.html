@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script id="ncr-theme-init">
+(function () {
+  try {
+    var theme = "";
+
+    var cookies = document.cookie.split("; ");
+
+    for (var i = 0; i < cookies.length; i++) {
+      if (cookies[i].indexOf("ncr_theme=") === 0) {
+        theme = cookies[i].split("=")[1];
+        break;
+      }
+    }
+
+    if (!theme) {
+      try {
+        theme = localStorage.getItem("ncr_theme") || "";
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      try {
+        for (var j = 0; j < localStorage.length; j++) {
+          var key = localStorage.key(j);
+
+          if (key && key.indexOf("ncr_theme_user_") === 0) {
+            theme = localStorage.getItem(key) || "";
+            break;
+          }
+        }
+
+        if (!theme && localStorage.getItem("ccst-dark-mode") === "true") {
+          theme = "dark";
+        }
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      for (var k = 0; k < cookies.length; k++) {
+        if (cookies[k].indexOf("ncr_theme_user_") === 0) {
+          theme = cookies[k].split("=")[1];
+          break;
+        }
+      }
+    }
+
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+      );
+    }
+  } catch (error) {}
+})();
+</script>
+
+<style id="ncr-theme-critical">
+html[data-theme="dark"],
+html.dark-mode {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #131f31;
+  --panel2: #1b2b42;
+  --text: #eef5ff;
+  --muted: #aebbd0;
+  --line: #30445e;
+  --accent: #62a5ff;
+}
+
+html[data-theme="dark"] body,
+html.dark-mode body {
+  background: #0b1220 !important;
+  color: #eef5ff !important;
+}
+
+html[data-theme="dark"] .topbar,
+html.dark-mode .topbar {
+  background: #101a2b !important;
+  border-color: #30445e !important;
+  color: #eef5ff !important;
+}
+</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Privacy Policy for Network Command Ref.">
+<title>Privacy Policy · Network Command Ref</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site-ui.css?v=20261218-22">
+<link rel="stylesheet" href="/staging-redesign-v1.css?v=2">
+<link rel="stylesheet" href="/staging-redesign-v2.css?v=1">
+<link rel="stylesheet" href="/staging-premium-v3.css?v=1">
+</head>
+
+<body>
+<header class="topbar">
+  <a class="brand" href="https://networkcommandref.com/">
+    <span class="brand-mark">N</span>
+    <span>Network Command Ref</span>
+  </a>
+  <nav class="topnav">
+    <a href="https://design.ethanhomelab.com/">Calculators</a>
+    <a href="https://about.networkcommandref.com/">About</a>
+  </nav>
+</header>
+
+<main class="doc" style="max-width:850px;margin:0 auto;padding:70px 24px;">
+<h1>Privacy Policy</h1>
+<p><strong>Last updated:</strong> December 18, 2026</p>
+
+<p>
+Network Command Ref respects your privacy. This Privacy Policy explains what
+information we collect, how we use it, how cookies and advertising work, and
+the choices available to you when using our website.
+</p>
+
+<h2>Information We Collect</h2>
+
+<p>Depending on how you use the website, we may collect:</p>
+
+<ul>
+<li><strong>Account information:</strong> your email address, account identifier, and authentication information.</li>
+<li><strong>Google Sign-In information:</strong> if you use Google Sign-In, Google may provide us with basic account information needed to authenticate your account.</li>
+<li><strong>Saved progress:</strong> study progress, quiz results, preferences, and related account data.</li>
+<li><strong>Guest-use information:</strong> preferences and progress saved locally in your browser when you use the website without an account.</li>
+<li><strong>Contact information:</strong> information you provide when contacting us by email.</li>
+<li><strong>Technical information:</strong> IP address, browser type, device information, timestamps, requested pages, and security or server-log information.</li>
+</ul>
+
+<h2>How We Use Information</h2>
+
+<p>We may use information to:</p>
+
+<ul>
+<li>Provide, maintain, and improve Network Command Ref.</li>
+<li>Create and manage user accounts.</li>
+<li>Save study progress and quiz results across supported devices.</li>
+<li>Remember preferences such as light or dark mode.</li>
+<li>Respond to questions and support requests.</li>
+<li>Protect the website against abuse, fraud, and security threats.</li>
+<li>Maintain website security and reliability.</li>
+<li>Display advertising and measure advertising performance.</li>
+</ul>
+
+<h2>Cookies and Local Storage</h2>
+
+<p>
+Network Command Ref may use cookies and browser local storage. These technologies
+may be used for authentication, security, saved preferences, guest progress,
+website functionality and advertising.
+</p>
+
+<p>
+Authentication cookies help keep you signed in. Browser local storage may be
+used to save settings and progress when you use the website as a guest.
+Disabling cookies or local storage may prevent some features from working.
+</p>
+
+<h2>Google AdSense and Advertising</h2>
+
+<p>
+Network Command Ref may use Google AdSense and other advertising technology to
+display advertisements. Google and its advertising partners may use cookies,
+device information, and similar technologies to display, measure, and improve
+advertising.
+ These third parties may place and read cookies on your browser and may use web beacons, IP addresses, or similar identifiers when ads are served.</p>
+
+<p>
+Advertising may be personalized or non-personalized depending on applicable law,
+your consent choices, your browser settings, and your Google advertising
+settings. You can manage advertising personalization through
+<a href="https://adssettings.google.com/" target="_blank" rel="noopener">
+Google Ads Settings</a>.
+</p>
+
+<p>
+Where required by law, advertising consent will be requested before using
+non-essential advertising cookies or similar technologies. You may change or
+withdraw your consent through the consent controls provided on the website,
+when available.
+</p>
+
+<p>
+For more information about how Google uses information from sites that use its
+services, visit
+<a href="https://policies.google.com/technologies/partner-sites"
+target="_blank" rel="noopener">
+Google's privacy and terms information</a>.
+</p>
+
+<h2>Google Sign-In</h2>
+
+<p>
+If you choose to sign in with Google, Google authenticates your identity and
+may provide information such as your email address and a unique account
+identifier. We use this information to create or access your Network Command
+Ref account. We do not receive your Google password.
+</p>
+
+<h2>Information Sharing</h2>
+<p>
+We may share information with service providers that help operate the website,
+including Cloudflare, hosting and server-infrastructure providers,
+authentication providers, security providers, and advertising providers.
+These providers may process information only as needed to deliver, secure,
+maintain, and improve the website or comply with legal requirements.
+Cloudflare and hosting providers may process technical information such as
+IP addresses, browser information, timestamps, and server-request logs.
+</p>
+
+<p>
+We may also disclose information when reasonably necessary to protect the
+website, enforce our policies, prevent fraud or abuse, comply with law, or
+protect the rights and safety of users and others. We do not sell your personal
+information.
+</p>
+
+<h2>Data Retention and Account Deletion</h2>
+
+<p>
+We retain account information and saved progress only for as long as reasonably
+necessary to provide the service, maintain security, comply with legal
+obligations, and resolve disputes.
+</p>
+
+<p>
+You may delete your account through the Account settings on the website.
+You may also request account deletion by contacting us at
+<a href="mailto:ethanroche23@gmail.com">ethanroche23@gmail.com</a>.
+We may need to verify the request before completing it.
+</p>
+
+<h2>Security</h2>
+
+<p>
+We use reasonable technical and organizational measures to protect information.
+However, no website, online service, or method of transmission is completely
+secure.
+</p>
+
+<h2>Children's Privacy</h2>
+
+<p>
+Network Command Ref is not directed toward children under 13, and we do not
+knowingly collect personal information from children under 13. If you believe a
+child has provided personal information, please contact us so we can review and
+remove it where appropriate.
+</p>
+
+<h2>External Links</h2>
+
+<p>
+The website may link to third-party websites, including Google services and
+educational resources. We are not responsible for the privacy practices,
+content, or security of third-party websites.
+</p>
+
+<h2>Changes to This Policy</h2>
+
+<p>
+We may update this Privacy Policy from time to time. Any changes will be posted
+on this page with an updated revision date.
+</p>
+
+<h2>Contact</h2>
+
+<p>
+If you have questions about this Privacy Policy or your personal information,
+contact:
+</p>
+
+<p>
+<strong>Network Command Ref</strong><br>
+Email: <a href="mailto:ethanroche23@gmail.com">ethanroche23@gmail.com</a>
+</p>
+
+<p>
+<a href="https://about.networkcommandref.com/">About</a> ·
+<a href="https://about.networkcommandref.com/terms.html">Terms and Disclaimer</a> ·
+<a href="https://about.networkcommandref.com/contact.html">Contact</a>
+</p>
+</main>
+
+<footer>
+<span>Network Command Ref</span>
+<span>Practical networking tools and references.</span>
+</footer>
+
+<script src="/auth.js?v=20261218-1"></script>
+<script src="/site-ui.js?v=20261218-21"></script>
+<script src="/site-header.js?v=20261218-16"></script>
+<script src="/staging-shared-brand-v1.js?v=3"></script>
+</body>
+</html>

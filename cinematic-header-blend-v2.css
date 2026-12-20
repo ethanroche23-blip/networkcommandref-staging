@@ -1,0 +1,84 @@
+/* Staging-only cinematic header: transparent over the hero artwork. */
+html body {
+  background: #020f1e !important;
+  background-image: linear-gradient(rgba(2, 15, 30, .08), rgba(2, 15, 30, .18)), url('/earth-network-background.png') !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html body .cinematic-header,
+html[data-theme="light"] body .cinematic-header,
+html[data-theme="dark"] body .cinematic-header {
+  position: absolute !important;
+  inset: 0 0 auto 0 !important;
+  z-index: 20 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body .cinematic-header .brand,
+html body .cinematic-header .brand span,
+html body .cinematic-header .nav-trigger,
+html body .cinematic-header .topnav > a,
+html body .cinematic-header .account-trigger,
+html body .cinematic-header button {
+  color: #f5f9ff !important;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .36) !important;
+}
+
+html body .cinematic-header .brand-mark {
+  background: #176bd6 !important;
+  color: #fff !important;
+  box-shadow: 0 0 24px rgba(55, 169, 255, .22) !important;
+}
+
+html body .cinematic-header .brand b,
+html body .cinematic-header .brand strong,
+html body .cinematic-header .brand .accent {
+  color: #42baff !important;
+}
+
+html body .cinematic-header .nav-trigger {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+html body .cinematic-header .account-trigger,
+html body .cinematic-header button[aria-label*="Account"],
+html body .cinematic-header button[aria-haspopup="menu"] {
+  background: rgba(3, 20, 38, .46) !important;
+  border: 1px solid rgba(164, 210, 247, .42) !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .16) !important;
+}
+
+html body .cinematic-header .nav-dropdown,
+html body .cinematic-header .account-menu {
+  background: rgba(5, 20, 37, .96) !important;
+  border-color: rgba(132, 187, 231, .28) !important;
+}
+
+html body .cinematic-header .nav-dropdown a,
+html body .cinematic-header .account-menu a,
+html body .cinematic-header .account-menu button {
+  color: #f5f9ff !important;
+}
+
+/* Keep the hero image behind the header instead of starting below it. */
+html body:has(.cinematic-home) .cinematic-home {
+  min-height: 100svh !important;
+  padding-top: 0 !important;
+  background: transparent !important;
+}
+
+@media (max-width: 700px) {
+  html body .cinematic-header {
+    padding-inline: 18px !important;
+  }
+}

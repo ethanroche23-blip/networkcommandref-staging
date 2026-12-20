@@ -1,0 +1,10 @@
+/* Move the centered staging hero moderately upward. */
+html body:has(.centered-hero) .centered-hero .hero-content {
+  top: 45% !important;
+}
+
+@media (max-width: 700px) {
+  html body:has(.centered-hero) .centered-hero .hero-content {
+    top: 46% !important;
+  }
+}

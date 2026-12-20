@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script id="ncr-theme-init">
+(function () {
+  try {
+    var theme = "";
+
+    var cookies = document.cookie.split("; ");
+
+    for (var i = 0; i < cookies.length; i++) {
+      if (cookies[i].indexOf("ncr_theme=") === 0) {
+        theme = cookies[i].split("=")[1];
+        break;
+      }
+    }
+
+    if (!theme) {
+      try {
+        theme = localStorage.getItem("ncr_theme") || "";
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      try {
+        for (var j = 0; j < localStorage.length; j++) {
+          var key = localStorage.key(j);
+
+          if (key && key.indexOf("ncr_theme_user_") === 0) {
+            theme = localStorage.getItem(key) || "";
+            break;
+          }
+        }
+
+        if (!theme && localStorage.getItem("ccst-dark-mode") === "true") {
+          theme = "dark";
+        }
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      for (var k = 0; k < cookies.length; k++) {
+        if (cookies[k].indexOf("ncr_theme_user_") === 0) {
+          theme = cookies[k].split("=")[1];
+          break;
+        }
+      }
+    }
+
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+      );
+    }
+  } catch (error) {}
+})();
+</script>
+
+<style id="ncr-theme-critical">
+html[data-theme="dark"],
+html.dark-mode {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #131f31;
+  --panel2: #1b2b42;
+  --text: #eef5ff;
+  --muted: #aebbd0;
+  --line: #30445e;
+  --accent: #62a5ff;
+}
+
+html[data-theme="dark"] body,
+html.dark-mode body {
+  background: #0b1220 !important;
+  color: #eef5ff !important;
+}
+
+html[data-theme="dark"] .topbar,
+html.dark-mode .topbar {
+  background: #101a2b !important;
+  border-color: #30445e !important;
+  color: #eef5ff !important;
+}
+</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subnet Comparison Tool · Network Command Ref</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site-ui.css?v=20261218-22">
+<style>
+.tool-page{max-width:900px;margin:auto;padding:80px 24px}
+.tool-page h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.06em}
+.tool-page p{color:var(--muted);font-size:18px}
+.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:30px}
+.form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+label{display:grid;gap:7px;font-weight:700}
+input{padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit}
+button{padding:13px 18px;border:0;border-radius:8px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.result{padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.result small{display:block;color:var(--muted);margin-bottom:6px}
+.error{color:#c0392b;font-weight:700;min-height:24px}
+@media(max-width:700px){.form,.results{grid-template-columns:1fr}}
+</style>
+    <link rel="stylesheet" href="/calculator-shared-header-v7.css?v=exact-header-v4">
+    <link rel="stylesheet" href="/staging-calculator-header-exact-v1.css?v=nav-arrows-v13">
+</head>
+<body class="staging-calculator-page">  <header class="topbar cinematic-header">
+    <a class="brand" href="https://design.ethanhomelab.com" aria-label="Network Command Reference"><span class="brand-network-icon" aria-hidden="true">
+<svg viewBox="0 0 48 42" role="img" focusable="false">
+<path d="M24 7 8 34M24 7l16 27M8 34h32" />
+<circle cx="24" cy="7" r="5" />
+<circle cx="8" cy="34" r="5" />
+<circle cx="40" cy="34" r="5" />
+</svg>
+</span>
+<span class="brand-wordmark">Network Command <em>Reference</em></span>
+</a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="/cisco/">Commands</a>
+      <a href="/ccna/">Study</a>
+      <a href="/subnet.html">Topics</a>
+      <a href="https://about.networkcommandref.com/">About</a>
+    </nav>
+  </header>
+    
+
+<main class="tool-page">
+<p class="eyebrow">NETWORKING TOOLS</p>
+<h1>Subnet comparison tool.</h1>
+<p>Compare two IPv4 or IPv6 CIDR networks for overlap and containment.</p>
+
+<section class="tool-card">
+<div class="form">
+<label>Subnet A<input id="a" value="192.168.10.0/24"></label>
+<label>Subnet B<input id="b" value="192.168.10.128/25"></label>
+<button id="calculate" type="button">Compare</button>
+</div>
+<p id="error" class="error"></p>
+<div id="results" class="results"></div>
+</section>
+
+<section class="tool-card tool-info">
+<h2>How subnet comparison works</h2>
+<p>
+The subnet comparison tool helps determine whether two IPv4 networks are the
+same, whether one contains the other, or whether their address ranges overlap.
+</p>
+<h2>Why compare subnets?</h2>
+<ul>
+<li>Check whether two devices belong to the same network.</li>
+<li>Find overlapping address space.</li>
+<li>Review routing and firewall designs.</li>
+<li>Identify incorrect subnet boundaries.</li>
+</ul>
+<h2>Understanding overlap</h2>
+<p>
+Two networks overlap when their address ranges share one or more addresses.
+Overlapping networks can cause routing problems, duplicate addressing, and
+unexpected connectivity.
+</p>
+<h2>Frequently asked questions</h2>
+<h3>Can two different prefixes describe overlapping networks?</h3>
+<p>
+Yes. For example, a larger network may contain a smaller subnet inside its
+range. The comparison result helps identify that relationship.
+</p>
+<h3>Does comparison replace network testing?</h3>
+<p>
+No. Use the result with routing tables, device configurations, and real
+connectivity testing.
+</p>
+</section>
+
+</main>
+
+<footer id="about"><span>Network Command Ref</span><span>Practical networking tools and references.</span></footer>
+
+<script src="/auth.js?v=20261217-5"></script>
+
+
+<script>
+const aInput=document.getElementById("a");
+const bInput=document.getElementById("b");
+const button=document.getElementById("calculate");
+const errorBox=document.getElementById("error");
+const resultsBox=document.getElementById("results");
+
+function ip4(s){
+  const p=s.split(".");
+  if(p.length!==4||p.some(x=>!/^\d+$/.test(x)||Number(x)>255))throw Error("Enter a valid IPv4 address.");
+  return p.reduce((n,x)=>(n<<8n)+BigInt(x),0n);
+}
+function ip4Text(n){return[24n,16n,8n,0n].map(x=>Number(n>>x&255n)).join(".")}
+function ip6(s){
+  const parts=s.toLowerCase().split("::");
+  if(parts.length>2)throw Error("Enter a valid IPv6 address.");
+  const left=parts[0]?parts[0].split(":"):[];
+  const right=parts[1]?parts[1].split(":"):[];
+  const missing=8-left.length-right.length;
+  if(missing<0||(parts.length===1&&missing!==0))throw Error("Enter a valid IPv6 address.");
+  const groups=[...left,...Array(missing).fill("0"),...right];
+  if(groups.length!==8||groups.some(x=>!/^[0-9a-f]{1,4}$/.test(x)))throw Error("Enter a valid IPv6 address.");
+  return groups.reduce((n,x)=>(n<<16n)+BigInt("0x"+x),0n);
+}
+function ip6Text(n){return Array.from({length:8},(_,i)=>(n>>BigInt((7-i)*16)&65535n).toString(16)).join(":")}
+
+function parse(value){
+  const slash=value.lastIndexOf("/");
+  if(slash<1)throw Error("Enter CIDR networks such as 192.168.1.0/24.");
+  const address=value.slice(0,slash);
+  const prefix=Number(value.slice(slash+1));
+  const version=address.includes(":")?6:4;
+  const max=version===4?32:128;
+  if(!Number.isInteger(prefix)||prefix<0||prefix>max)throw Error("Invalid CIDR prefix.");
+  const number=version===4?ip4(address):ip6(address);
+  const hostBits=BigInt(max-prefix);
+  const mask=prefix===0?0n:((1n<<BigInt(prefix))-1n)<<hostBits;
+  const start=BigInt(number)&mask;
+  return {version,prefix,start,end:start+(1n<<hostBits)-1n,total:1n<<hostBits};
+}
+
+function text(item){return item.version===4?ip4Text(item.start):ip6Text(item.start)}
+
+function show(data){
+  resultsBox.innerHTML="";
+  for(const [label,value] of Object.entries(data)){
+    const box=document.createElement("div");
+    box.className="result";
+    box.innerHTML="<small></small><code></code>";
+    box.querySelector("small").textContent=label;
+    box.querySelector("code").textContent=value;
+    resultsBox.appendChild(box);
+  }
+}
+
+function compare(){
+  try{
+    errorBox.textContent="";
+    const left=parse(aInput.value.trim());
+    const right=parse(bInput.value.trim());
+
+    if(left.version!==right.version)throw Error("Both subnets must use the same IP version.");
+
+    const overlap=left.start<=right.end&&right.start<=left.end;
+    let relationship="No overlap";
+    if(overlap){
+      if(left.start===right.start&&left.end===right.end)relationship="Identical networks";
+      else if(left.start<=right.start&&left.end>=right.end)relationship="Subnet A contains subnet B";
+      else if(right.start<=left.start&&right.end>=left.end)relationship="Subnet B contains subnet A";
+      else relationship="Networks overlap";
+    }
+
+    show({
+      "IP version":"IPv"+left.version,
+      "Subnet A":text(left)+"/"+left.prefix,
+      "Subnet B":text(right)+"/"+right.prefix,
+      "Relationship":relationship,
+      "A address count":left.total.toString(),
+      "B address count":right.total.toString(),
+      "Overlap":" "+(overlap?"Yes":"No")
+    });
+  }catch(err){
+    errorBox.textContent=err.message;
+    resultsBox.innerHTML="";
+  }
+}
+
+button.addEventListener("click",compare);
+aInput.addEventListener("keydown",e=>{if(e.key==="Enter")compare()});
+bInput.addEventListener("keydown",e=>{if(e.key==="Enter")compare()});
+compare();
+</script>
+
+
+<script src="/site-ui.js?v=20261217-19"></script>
+<script src="/site-header.js?v=20261218-v20"></script>
+<script src="/staging-logo-link-fix-v20.js?v=20"></script>
+<script src="/staging-topnav-destinations-v25.js?v=28"></script>
+<script src="/staging-remove-fortinet-v29.js?v=29"></script>
+<script src="/staging-shared-brand-v1.js?v=3"></script>
+<script id="staging-final-dropdown-destinations-v23">
+(function () {
+  var destinations = {
+    "IPv4 & IPv6 Subnet Calculator": "/subnet.html",
+    "Wildcard Mask Calculator": "/wildcard.html",
+    "CIDR Range Calculator": "/cidr.html",
+    "VLSM Calculator": "/vlsm.html",
+    "Subnet Comparison Tool": "/compare.html",
+    "IPv6 Compressor / Expander": "/ipv6.html",
+    "IPv4 Binary Calculator": "/binary.html",
+    "VLAN Calculator": "/vlan.html",
+    "Bandwidth Calculator": "/bandwidth.html",
+    "TCP / UDP Port Reference": "/ports.html",
+    "Cisco ACL Calculator": "/acl.html"
+  };
+  function fixDropdownLinks() {
+    document.querySelectorAll("header .nav-dropdown a").forEach(function (link) {
+      var label = (link.textContent || "").replace(/\s+/g, " ").trim();
+      Object.keys(destinations).forEach(function (name) {
+        if (label === name) link.href = "https://design.ethanhomelab.com" + destinations[name];
+      });
+    });
+  }
+  fixDropdownLinks();
+  document.addEventListener("DOMContentLoaded", fixDropdownLinks);
+  window.addEventListener("load", fixDropdownLinks);
+  new MutationObserver(fixDropdownLinks).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+</body>
+</html>

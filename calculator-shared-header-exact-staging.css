@@ -1,0 +1,247 @@
+/* Generated from calculator-shared-header-v7.css; header rules only. */
+body.staging-calculator-page /* Homepage-matching header only. No homepage body/background rules. */
+.topbar.cinematic-header{
+  width: 100% !important;
+  min-height: 120px !important;
+  height: 120px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 max(24px, calc(50vw - 650px)) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 34px !important;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(96, 191, 255, .22) !important;
+}body.staging-calculator-page .topbar.cinematic-header .brand{
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 13px !important;
+  flex: 0 0 auto !important;
+  color: #f5f9ff !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  font-size: inherit !important;
+  line-height: 1 !important;
+  letter-spacing: normal !important;
+}body.staging-calculator-page .topbar.cinematic-header .brand-network-icon{
+  display: inline-flex !important;
+  width: 39px !important;
+  height: 35px !important;
+  flex: 0 0 39px !important;
+}body.staging-calculator-page .topbar.cinematic-header .brand-network-icon svg{
+  width: 100% !important;
+  height: 100% !important;
+  overflow: visible !important;
+}body.staging-calculator-page .topbar.cinematic-header .brand-network-icon path{
+  fill: none !important;
+  stroke: #52bfff !important;
+  stroke-width: 2.6 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}body.staging-calculator-page .topbar.cinematic-header .brand-network-icon circle{
+  fill: #52bfff !important;
+  stroke: #d7f2ff !important;
+  stroke-width: 1.2 !important;
+}body.staging-calculator-page .topbar.cinematic-header .brand-wordmark{
+  color: #f5f9ff !important;
+  font: 700 clamp(18px, 1.45vw, 24px) / 1 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+  letter-spacing: -.035em !important;
+  white-space: nowrap !important;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .32) !important;
+}body.staging-calculator-page .topbar.cinematic-header .brand-wordmark em{
+  color: #52bfff !important;
+  font-style: normal !important;
+}body.staging-calculator-page .topbar.cinematic-header .topnav{
+  display: flex !important;
+  align-items: center !important;
+  gap: 34px !important;
+  margin-left: auto !important;
+}body.staging-calculator-page .topbar.cinematic-header .nav-menu{
+  position: relative !important;
+}body.staging-calculator-page .topbar.cinematic-header .nav-trigger{
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 12px 13px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #f5f9ff !important;
+  font: inherit !important;
+  cursor: pointer !important;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .36) !important;
+}body.staging-calculator-page .topbar.cinematic-header .nav-dropdown{
+  position: absolute !important;
+  top: calc(100% + 12px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 9999 !important;
+  display: none !important;
+  min-width: 210px !important;
+  padding: 6px !important;
+  gap: 2px !important;
+  background: #17243a !important;
+  border: 1px solid #344762 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, .4) !important;
+}body.staging-calculator-page .topbar.cinematic-header .nav-menu.open > .nav-dropdown{
+  display: grid !important;
+}body.staging-calculator-page .topbar.cinematic-header .nav-dropdown a,
+body.staging-calculator-page .topbar.cinematic-header .nav-dropdown .menu-disabled{
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 10px 12px !important;
+  border-radius: 7px !important;
+  color: #e8eef8 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}body.staging-calculator-page .topbar.cinematic-header .nav-dropdown a:hover{
+  background: #263852 !important;
+  color: #72adff !important;
+}body.staging-calculator-page .topbar.cinematic-header .nav-dropdown .menu-disabled{
+  color: #8794a8 !important;
+  opacity: .7 !important;
+  cursor: not-allowed !important;
+}body.staging-calculator-page .topbar.cinematic-header .site-account-menu{
+  margin-left: 0 !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+}body.staging-calculator-page .topbar.cinematic-header .site-account-trigger{
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 106.328px !important;
+  height: 37px !important;
+  box-sizing: border-box !important;
+  padding: 8px 12px !important;
+  border: 1px solid rgba(171, 215, 247, .55) !important;
+  border-radius: 999px !important;
+  background: rgba(4, 22, 42, .82) !important;
+  color: #f7fbff !important;
+  font: 700 13.3333px / normal Inter, ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+  cursor: pointer !important;
+}body.staging-calculator-page .topbar.cinematic-header .site-account-trigger svg{
+  width: 19px !important;
+  height: 19px !important;
+  flex: 0 0 19px !important;
+}body.staging-calculator-page .topbar.cinematic-header .site-account-panel{
+  position: absolute !important;
+  right: 0 !important;
+  top: 48px !important;
+  z-index: 1000 !important;
+}
+
+@media (max-width: 800px) {body.staging-calculator-page .topbar.cinematic-header{ padding: 0 20px !important; }body.staging-calculator-page .topbar.cinematic-header .topnav{ gap: 4px !important; }body.staging-calculator-page .topbar.cinematic-header .brand-wordmark{ font-size: 18px !important; }
+}body.staging-calculator-page /* Dropdown styling v8: exact homepage values */
+.topbar.cinematic-header .nav-dropdown{
+  background: rgba(5, 20, 37, .96) !important;
+  border: 1px solid rgba(132, 187, 231, .28) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 14px 30px rgba(21, 42, 68, .14) !important;
+}body.staging-calculator-page .topbar.cinematic-header .nav-dropdown a,
+body.staging-calculator-page .topbar.cinematic-header .nav-dropdown .menu-disabled{
+  color: #f5f9ff !important;
+}body.staging-calculator-page .topbar.cinematic-header .nav-dropdown a:hover{
+  background: rgba(255, 255, 255, .08) !important;
+  color: #72adff !important;
+}body.staging-calculator-page /* Match homepage auto-sized dropdowns so labels never clip. */
+.topbar.cinematic-header .nav-dropdown{
+  width: max-content !important;
+  min-width: 210px !important;
+  max-width: calc(100vw - 32px) !important;
+  overflow: visible !important;
+}body.staging-calculator-page .topbar.cinematic-header .nav-dropdown a,
+body.staging-calculator-page .topbar.cinematic-header .nav-dropdown .menu-disabled{
+  width: auto !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 800px) {body.staging-calculator-page .topbar.cinematic-header .nav-dropdown{
+    max-width: calc(100vw - 24px) !important;
+  }
+}body.staging-calculator-page /* Shared header alignment v11: match the homepage line-height and viewport width. */
+.topbar.cinematic-header{
+  width: 100vw !important;
+  max-width: none !important;
+}body.staging-calculator-page .topbar.cinematic-header .nav-trigger{
+  font: 16px / 1.6 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+}body.staging-calculator-page /* Match homepage navigation arrow sizing exactly. */
+.topbar.cinematic-header .nav-trigger span{
+  font-size: 15px !important;
+  line-height: 1 !important;
+  transition: transform .18s !important;
+}body.staging-calculator-page /* Exact homepage header geometry. */
+.topbar.cinematic-header{
+  border-bottom: 0 !important;
+}body.staging-calculator-page /* Final homepage header match: Account typography,
+body.staging-calculator-page icon,
+body.staging-calculator-page shadow,
+body.staging-calculator-page and geometry. */
+.topbar.cinematic-header{
+  border-bottom: 0 !important;
+}body.staging-calculator-page .topbar.cinematic-header .nav-trigger span{
+  font-size: 15px !important;
+  line-height: 1 !important;
+}body.staging-calculator-page .topbar.cinematic-header .site-account-trigger{
+  font: 700 13.3333px Arial, sans-serif !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22) !important;
+}body.staging-calculator-page /* Final measured differences from the homepage. */
+.topbar.cinematic-header .nav-trigger{
+  white-space: normal !important;
+}body.staging-calculator-page .topbar.cinematic-header .site-account-trigger svg{
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}body.staging-calculator-page /* Final measured differences from the homepage. */
+.topbar.cinematic-header .nav-trigger{
+  white-space: normal !important;
+}body.staging-calculator-page .topbar.cinematic-header .site-account-trigger svg{
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}body.staging-calculator-page /* Homepage uses min-width: 0 on navigation buttons. */
+.topbar.cinematic-header .nav-trigger{
+  min-width: 0 !important;
+}body.staging-calculator-page /* Tiny secondary-page alignment adjustment requested for pages 1,
+body.staging-calculator-page 2,
+body.staging-calculator-page and 3. */
+.topbar.cinematic-header > .brand,
+body.staging-calculator-page .topbar.cinematic-header > .topnav,
+body.staging-calculator-page .topbar.cinematic-header > .site-account-menu{
+  transform: translateX(2px) !important;
+}body.staging-calculator-page /* Final secondary-page top-bar position adjustment. */
+.topbar.cinematic-header > .brand,
+body.staging-calculator-page .topbar.cinematic-header > .topnav,
+body.staging-calculator-page .topbar.cinematic-header > .site-account-menu{
+  transform: translateX(10px) !important;
+}body.staging-calculator-page /* Secondary-page top bar total position: 20px right of the original. */
+.topbar.cinematic-header > .brand,
+body.staging-calculator-page .topbar.cinematic-header > .topnav,
+body.staging-calculator-page .topbar.cinematic-header > .site-account-menu{
+  transform: translateX(20px) !important;
+}body.staging-calculator-page /* Open navigation dropdowns on hover as well as click. */
+@media (hover: hover) and (pointer: fine){
+  .topbar.cinematic-header .nav-menu:hover > .nav-dropdown,
+  .topbar.cinematic-header .nav-menu:focus-within > .nav-dropdown {
+    display: grid !important;
+  }
+
+  .topbar.cinematic-header .nav-menu:hover > .nav-trigger,
+  .topbar.cinematic-header .nav-menu:focus-within > .nav-trigger {
+    color: #72adff !important;
+  }
+}body.staging-calculator-page /* Keep hover dropdowns open while the pointer crosses the menu gap. */
+@media (hover: hover) and (pointer: fine){
+  .topbar.cinematic-header .nav-menu::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 12px;
+    display: block;
+  }
+}
