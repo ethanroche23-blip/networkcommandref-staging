@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script id="ncr-theme-init">
+(function () {
+  try {
+    var theme = "";
+
+    var cookies = document.cookie.split("; ");
+
+    for (var i = 0; i < cookies.length; i++) {
+      if (cookies[i].indexOf("ncr_theme=") === 0) {
+        theme = cookies[i].split("=")[1];
+        break;
+      }
+    }
+
+    if (!theme) {
+      try {
+        theme = localStorage.getItem("ncr_theme") || "";
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      try {
+        for (var j = 0; j < localStorage.length; j++) {
+          var key = localStorage.key(j);
+
+          if (key && key.indexOf("ncr_theme_user_") === 0) {
+            theme = localStorage.getItem(key) || "";
+            break;
+          }
+        }
+
+        if (!theme && localStorage.getItem("ccst-dark-mode") === "true") {
+          theme = "dark";
+        }
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      for (var k = 0; k < cookies.length; k++) {
+        if (cookies[k].indexOf("ncr_theme_user_") === 0) {
+          theme = cookies[k].split("=")[1];
+          break;
+        }
+      }
+    }
+
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+      );
+    }
+  } catch (error) {}
+})();
+</script>
+
+<style id="ncr-theme-critical">
+html[data-theme="dark"],
+html.dark-mode {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #131f31;
+  --panel2: #1b2b42;
+  --text: #eef5ff;
+  --muted: #aebbd0;
+  --line: #30445e;
+  --accent: #62a5ff;
+}
+
+html[data-theme="dark"] body,
+html.dark-mode body {
+  background: #0b1220 !important;
+  color: #eef5ff !important;
+}
+
+html[data-theme="dark"] .topbar,
+html.dark-mode .topbar {
+  background: #101a2b !important;
+  border-color: #30445e !important;
+  color: #eef5ff !important;
+}
+</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPv4 Binary Calculator · Network Command Ref</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site-ui.css?v=20261218-22">
+<style>
+.tool-page{max-width:900px;margin:auto;padding:80px 24px}
+.tool-page h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.06em}
+.tool-page p{color:var(--muted);font-size:18px}
+.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:30px}
+.form{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+label{display:grid;gap:7px;font-weight:700}
+input{padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit}
+button{padding:13px 18px;border:0;border-radius:8px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.result{padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.result small{display:block;color:var(--muted);margin-bottom:6px}
+.result code{word-break:break-word;color:var(--text)}
+.error{color:#c0392b;font-weight:700;min-height:24px}
+@media(max-width:700px){.form,.results{grid-template-columns:1fr}}
+</style>
+    <link rel="stylesheet" href="/calculator-shared-header-v7.css?v=exact-header-v4">
+    <link rel="stylesheet" href="/staging-calculator-header-exact-v1.css?v=nav-arrows-v13">
+</head>
+<body class="staging-calculator-page">  <header class="topbar cinematic-header">
+    <a class="brand" href="https://design.ethanhomelab.com" aria-label="Network Command Reference"><span class="brand-network-icon" aria-hidden="true">
+<svg viewBox="0 0 48 42" role="img" focusable="false">
+<path d="M24 7 8 34M24 7l16 27M8 34h32" />
+<circle cx="24" cy="7" r="5" />
+<circle cx="8" cy="34" r="5" />
+<circle cx="40" cy="34" r="5" />
+</svg>
+</span>
+<span class="brand-wordmark">Network Command <em>Reference</em></span>
+</a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="/cisco/">Commands</a>
+      <a href="/ccna/">Study</a>
+      <a href="/subnet.html">Topics</a>
+      <a href="https://about.networkcommandref.com/">About</a>
+    </nav>
+  </header>
+    
+
+<main class="tool-page">
+<p class="eyebrow">NETWORKING TOOLS</p>
+<h1>IPv4 binary calculator.</h1>
+<p>Convert IPv4 addresses into binary, hexadecimal, and decimal formats.</p>
+
+<section class="tool-card">
+<div class="form">
+<label>IPv4 address
+<input id="address" value="192.168.10.25" placeholder="192.168.10.25">
+</label>
+<button id="calculate" type="button">Convert</button>
+</div>
+<p id="error" class="error"></p>
+<div id="results" class="results"></div>
+</section>
+
+<section class="tool-card tool-info">
+<h2>How the IPv4 binary calculator works</h2>
+<p>
+IPv4 addresses contain four decimal octets. Each octet is an 8-bit binary
+value, so every IPv4 address contains 32 bits.
+</p>
+<h2>IPv4 bit values</h2>
+<p>
+The eight bit positions in an octet represent 128, 64, 32, 16, 8, 4, 2, and
+1. Adding the values of the enabled bits produces the decimal octet.
+</p>
+<h2>Why binary matters</h2>
+<p>
+Subnet masks, network boundaries, and host ranges are determined by individual
+bits. Converting between decimal and binary makes those boundaries easier to
+understand.
+</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the valid range of an IPv4 octet?</h3>
+<p>
+Each octet must be a decimal value from 0 through 255.
+</p>
+<h3>How many bits are in an IPv4 address?</h3>
+<p>
+An IPv4 address contains 32 bits divided into four 8-bit octets.
+</p>
+</section>
+
+</main>
+
+<footer id="about"><span>Network Command Ref</span><span>Practical networking tools and references.</span></footer>
+
+<script src="/auth.js?v=20261217-5"></script>
+
+
+<script>
+const addressInput=document.getElementById("address");
+const calculateButton=document.getElementById("calculate");
+const errorBox=document.getElementById("error");
+const resultsBox=document.getElementById("results");
+
+function convert(){
+  try{
+    errorBox.textContent="";
+    resultsBox.innerHTML="";
+
+    const parts=addressInput.value.trim().split(".");
+    if(parts.length!==4||parts.some(x=>!/^\d+$/.test(x)||Number(x)>255)){
+      throw Error("Enter a valid IPv4 address.");
+    }
+
+    const octets=parts.map(Number);
+    const decimal=octets.reduce((n,x)=>(n<<8n)+BigInt(x),0n);
+    const binary=octets.map(x=>x.toString(2).padStart(8,"0")).join(".");
+    const hex=octets.map(x=>x.toString(16).padStart(2,"0")).join(":");
+
+    const values={
+      "IPv4 address":octets.join("."),
+      "Binary":binary,
+      "Hexadecimal":"0x"+decimal.toString(16).padStart(8,"0"),
+      "Decimal integer":decimal.toString(),
+      "Octet 1":octets[0].toString(2).padStart(8,"0"),
+      "Octet 2":octets[1].toString(2).padStart(8,"0"),
+      "Octet 3":octets[2].toString(2).padStart(8,"0"),
+      "Octet 4":octets[3].toString(2).padStart(8,"0")
+    };
+
+    for(const [label,value] of Object.entries(values)){
+      const box=document.createElement("div");
+      box.className="result";
+      box.innerHTML="<small></small><code></code>";
+      box.querySelector("small").textContent=label;
+      box.querySelector("code").textContent=value;
+      resultsBox.appendChild(box);
+    }
+  }catch(err){
+    errorBox.textContent=err.message;
+  }
+}
+
+calculateButton.addEventListener("click",convert);
+addressInput.addEventListener("keydown",event=>{
+  if(event.key==="Enter") convert();
+});
+convert();
+</script>
+
+
+<script src="/site-ui.js?v=20261217-19"></script>
+<script src="/site-header.js?v=20261218-v20"></script>
+<script src="/staging-logo-link-fix-v20.js?v=20"></script>
+<script src="/staging-topnav-destinations-v25.js?v=28"></script>
+<script src="/staging-remove-fortinet-v29.js?v=29"></script>
+<script src="/staging-shared-brand-v1.js?v=3"></script>
+<script id="staging-final-dropdown-destinations-v23">
+(function () {
+  var destinations = {
+    "IPv4 & IPv6 Subnet Calculator": "/subnet.html",
+    "Wildcard Mask Calculator": "/wildcard.html",
+    "CIDR Range Calculator": "/cidr.html",
+    "VLSM Calculator": "/vlsm.html",
+    "Subnet Comparison Tool": "/compare.html",
+    "IPv6 Compressor / Expander": "/ipv6.html",
+    "IPv4 Binary Calculator": "/binary.html",
+    "VLAN Calculator": "/vlan.html",
+    "Bandwidth Calculator": "/bandwidth.html",
+    "TCP / UDP Port Reference": "/ports.html",
+    "Cisco ACL Calculator": "/acl.html"
+  };
+  function fixDropdownLinks() {
+    document.querySelectorAll("header .nav-dropdown a").forEach(function (link) {
+      var label = (link.textContent || "").replace(/\s+/g, " ").trim();
+      Object.keys(destinations).forEach(function (name) {
+        if (label === name) link.href = "https://design.ethanhomelab.com" + destinations[name];
+      });
+    });
+  }
+  fixDropdownLinks();
+  document.addEventListener("DOMContentLoaded", fixDropdownLinks);
+  window.addEventListener("load", fixDropdownLinks);
+  new MutationObserver(fixDropdownLinks).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+</body>
+</html>
