@@ -167,7 +167,8 @@ jobs:
           set -Eeuo pipefail
 
           test -f "Vendors/Cisco/index.html"
-          test -f "Vendors/Cisco/assets/app.js"
+          test -f "Shared/js/app.js"
+          test -f "Shared/js/auth.js"
 
           mkdir -p /var/www/staging-networkcommandref/cisco
 
