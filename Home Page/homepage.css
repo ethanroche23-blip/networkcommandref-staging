@@ -1117,3 +1117,22 @@ html body:has(.centered-hero) .hero-navigation {
     bottom: 28px !important;
   }
 }
+
+/* Safari-safe homepage earth layer */
+.homepage-earth-background {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background-image: url('/assets/staging-realistic-earth-network-v14.png?v=16') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+html body .cinematic-header,
+html body .cinematic-home,
+html body .cinematic-footer {
+  position: relative !important;
+  z-index: 1 !important;
+}
