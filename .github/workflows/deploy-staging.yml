@@ -1,5 +1,5 @@
 name: Deploy staging website
-
+      # About pages are published from the About folder
 on:
   push:
     branches:
