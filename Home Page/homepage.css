@@ -2,7 +2,7 @@
 /* ===== cinematic-homepage-v1.css ===== */
 :root{--cin-ink:#f4f8ff;--cin-muted:#abc0d9;--cin-line:rgba(143,190,235,.28);--cin-blue:#45baff;--cin-deep:#021426}
 body{background:#020f1e;color:var(--cin-ink)}.cinematic-header{position:relative;z-index:3;background:rgba(2,15,30,.72)!important;border-bottom:1px solid var(--cin-line)!important;backdrop-filter:blur(12px)}.cinematic-header .brand b{color:var(--cin-blue)}.cinematic-header .topnav a{color:var(--cin-ink)}
-.cinematic-home{position:relative;isolation:isolate;min-height:calc(100vh - 80px);overflow:hidden;background:var(--cin-deep)}.cinematic-home:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/earth-network-background.png') center bottom/cover no-repeat}.cinematic-home:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(2,15,30,.16),rgba(2,15,30,.08) 48%,rgba(2,15,30,.2))}
+.cinematic-home{position:relative;isolation:isolate;min-height:calc(100vh - 80px);overflow:hidden;background:var(--cin-deep)}.cinematic-home:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/assets/staging-realistic-earth-network-v14.png') center bottom/cover no-repeat}.cinematic-home:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(2,15,30,.16),rgba(2,15,30,.08) 48%,rgba(2,15,30,.2))}
 .cinematic-hero{max-width:1180px;margin:0 auto;padding:82px 40px 78px;text-align:center}.cinematic-kicker{margin:0 0 25px;color:var(--cin-blue);font:700 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em}.cinematic-hero h1{margin:0;font-size:clamp(58px,8.5vw,116px);line-height:.94;letter-spacing:-.075em;font-weight:760}.cinematic-hero h1 span{color:var(--cin-blue)}.cinematic-lede{margin:32px 0 48px;color:var(--cin-muted);font-size:19px;line-height:1.55}.cinematic-search{display:flex;align-items:center;max-width:890px;margin:0 auto;border:1px solid rgba(147,205,255,.65);border-radius:999px;background:rgba(5,30,53,.6);box-shadow:0 0 35px rgba(35,164,255,.1);padding:4px 10px 4px 28px}.cinematic-search>span{font-size:30px;color:#dff2ff}.cinematic-search input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--cin-ink);font:500 17px inherit;padding:15px 18px}.cinematic-search input::placeholder{color:#a7bed6}.cinematic-search button{border:0;background:transparent;color:var(--cin-blue);font-size:34px;padding:5px 14px;cursor:pointer}.cinematic-paths{max-width:900px;margin:78px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}.cinematic-paths a{display:flex;align-items:flex-start;gap:18px;text-align:left;padding:0 38px;border-right:1px solid var(--cin-line);color:var(--cin-ink);text-decoration:none}.cinematic-paths a:last-child{border-right:0}.path-icon{color:var(--cin-blue);font:34px/1 ui-monospace,monospace}.cinematic-paths strong{display:block;font-size:20px}.cinematic-paths small{display:block;margin-top:9px;color:var(--cin-muted);font-size:14px;line-height:1.45}.cinematic-editable{max-width:1000px;margin:10px auto 0;padding:70px 40px 100px;border-top:1px solid var(--cin-line)}.cinematic-editable h2{max-width:750px;margin:0;font-size:clamp(30px,4vw,54px);line-height:1.02;letter-spacing:-.06em}.cinematic-editable p:last-child{color:var(--cin-muted);line-height:1.6}.cinematic-editable code{color:var(--cin-blue)}.cinematic-footer{position:relative;z-index:2;display:flex;justify-content:space-between;padding:25px 40px 40px;border-top:1px solid var(--cin-line);background:#020f1e;color:var(--cin-muted);font-size:13px}
 [data-theme="light"] body{background:#f5f8fc;color:#122238}[data-theme="light"] .cinematic-header{background:rgba(245,248,252,.82)!important}[data-theme="light"] .cinematic-header .topnav a,[data-theme="light"] .cinematic-header .brand{color:#122238}[data-theme="light"] .cinematic-home{background:#eef4fa}[data-theme="light"] .cinematic-home:before{opacity:.22;filter:saturate(.75)}[data-theme="light"] .cinematic-home:after{background:rgba(245,248,252,.62)}[data-theme="light"] .cinematic-hero h1,[data-theme="light"] .cinematic-paths strong{color:#122238}[data-theme="light"] .cinematic-lede,[data-theme="light"] .cinematic-paths small{color:#51657e}[data-theme="light"] .cinematic-search{background:rgba(255,255,255,.72);border-color:#6c9bc7}[data-theme="light"] .cinematic-search input{color:#122238}[data-theme="light"] .cinematic-footer{background:#f5f8fc;color:#51657e}
 @media(max-width:720px){.desktop-only{display:none}.cinematic-hero{padding:64px 22px 54px}.cinematic-hero h1{font-size:clamp(52px,15vw,84px)}.cinematic-lede{font-size:17px}.cinematic-search{padding-left:18px}.cinematic-search input{font-size:15px;padding-left:10px}.cinematic-paths{display:block;margin-top:55px}.cinematic-paths a{border-right:0;border-bottom:1px solid var(--cin-line);padding:20px 0}.cinematic-paths a:last-child{border-bottom:0}.cinematic-editable{padding:55px 22px 80px}.cinematic-footer{display:block;padding:24px 22px 34px}.cinematic-footer span{display:block;margin-top:8px}}
@@ -40,7 +40,7 @@ html,body{background:#020f1e!important}
 /* Staging-only cinematic header: transparent over the hero artwork. */
 html body {
   background: #020f1e !important;
-  background-image: linear-gradient(rgba(2, 15, 30, .08), rgba(2, 15, 30, .18)), url('/earth-network-background.png') !important;
+  background-image: linear-gradient(rgba(2, 15, 30, .08), rgba(2, 15, 30, .18)), url('/assets/staging-realistic-earth-network-v14.png') !important;
   background-position: center top !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -86,7 +86,7 @@ html body .cinematic-header .brand .accent {
 
 html body .cinematic-header .nav-trigger {
   background: transparent !important;
-  border-color: transparent !important;
+  border-color: inherit !important;
 }
 
 html body .cinematic-header .account-trigger,
@@ -163,14 +163,14 @@ html body .cinematic-header .brand {
   height: 80px !important;
   padding: 0 !important;
   margin: 0 !important;
-  background: url('/logo-network-command-ref-v2.png?v=2') left center / 320px 80px no-repeat !important;
-  font-size: 0 !important;
-  line-height: 0 !important;
-  color: transparent !important;
+  background: none !important;
+  font-size: inherit !important;
+  line-height: 1 !important;
+  color: inherit !important;
 }
 
 html body .cinematic-header .brand > * {
-  visibility: hidden !important;
+  visibility: visible !important;
 }
 
 html body .cinematic-header .brand-mark {
@@ -428,7 +428,7 @@ html body:has(.centered-hero) {
   background-color: #020f1e !important;
   background-image:
     linear-gradient(rgba(2, 15, 30, .16), rgba(2, 15, 30, .22)),
-    url('/earth-network-background.png') !important;
+    url('/assets/staging-realistic-earth-network-v14.png') !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -686,7 +686,7 @@ html body:has(.centered-hero) .hero-nav-icon {
   width: 48px !important;
   min-width: 48px !important;
   height: 48px !important;
-  font-size: 0 !important;
+  font-size: inherit !important;
   transform: none !important;
 }
 
@@ -822,7 +822,7 @@ html body:has(.centered-hero) .network-art-layer {
   z-index: 0 !important;
   pointer-events: none !important;
   opacity: .68 !important;
-  background-image: url('/network-lines-background-v1.png?v=1') !important;
+  background-image: url('/assets/staging-realistic-earth-network-v14.png?v=14') !important;
   background-repeat: no-repeat !important;
   background-position: left 38% !important;
   background-size: min(58vw, 760px) auto !important;
@@ -833,7 +833,7 @@ html body:has(.centered-hero) .network-art-layer::after {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
-  background-image: url('/network-lines-background-v1.png?v=1') !important;
+  background-image: url('/assets/staging-realistic-earth-network-v14.png?v=14') !important;
   background-repeat: no-repeat !important;
   background-position: right 61% !important;
   background-size: min(54vw, 700px) auto !important;
@@ -867,7 +867,7 @@ html body:has(.centered-hero) {
   background-color: #020f1e !important;
   background-image:
     linear-gradient(rgba(2, 15, 30, .08), rgba(2, 15, 30, .1)),
-    url('/staging-network-earth-background-v13.png?v=13') !important;
+    url('/assets/staging-realistic-earth-network-v14.png?v=14') !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -894,7 +894,7 @@ html body:has(.centered-hero) {
   background-color: #020f1e !important;
   background-image:
     linear-gradient(rgba(2, 15, 30, .06), rgba(2, 15, 30, .1)),
-    url('/staging-realistic-earth-network-v14.png?v=14') !important;
+    url('/assets/staging-realistic-earth-network-v14.png?v=14') !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -920,7 +920,7 @@ html body:has(.centered-hero) .hero-navigation {
 html body:has(main.centered-hero) main.cinematic-home.centered-hero,
 html body:has(main.centered-hero) .cinematic-home.centered-hero {
   background: transparent !important;
-  background-color: transparent !important;
+  background-color: inherit !important;
   background-image: none !important;
 }
 
@@ -929,7 +929,7 @@ html body:has(main.centered-hero) {
   background-color: #020f1e !important;
   background-image:
     linear-gradient(rgba(2, 15, 30, .05), rgba(2, 15, 30, .08)),
-    url('/staging-realistic-earth-network-v14.png?v=14') !important;
+    url('/assets/staging-realistic-earth-network-v14.png?v=14') !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
