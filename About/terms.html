@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script id="ncr-theme-init">
+(function () {
+  try {
+    var theme = "";
+
+    var cookies = document.cookie.split("; ");
+
+    for (var i = 0; i < cookies.length; i++) {
+      if (cookies[i].indexOf("ncr_theme=") === 0) {
+        theme = cookies[i].split("=")[1];
+        break;
+      }
+    }
+
+    if (!theme) {
+      try {
+        theme = localStorage.getItem("ncr_theme") || "";
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      try {
+        for (var j = 0; j < localStorage.length; j++) {
+          var key = localStorage.key(j);
+
+          if (key && key.indexOf("ncr_theme_user_") === 0) {
+            theme = localStorage.getItem(key) || "";
+            break;
+          }
+        }
+
+        if (!theme && localStorage.getItem("ccst-dark-mode") === "true") {
+          theme = "dark";
+        }
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      for (var k = 0; k < cookies.length; k++) {
+        if (cookies[k].indexOf("ncr_theme_user_") === 0) {
+          theme = cookies[k].split("=")[1];
+          break;
+        }
+      }
+    }
+
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+      );
+    }
+  } catch (error) {}
+})();
+</script>
+
+<style id="ncr-theme-critical">
+html[data-theme="dark"],
+html.dark-mode {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #131f31;
+  --panel2: #1b2b42;
+  --text: #eef5ff;
+  --muted: #aebbd0;
+  --line: #30445e;
+  --accent: #62a5ff;
+}
+
+html[data-theme="dark"] body,
+html.dark-mode body {
+  background: #0b1220 !important;
+  color: #eef5ff !important;
+}
+
+html[data-theme="dark"] .topbar,
+html.dark-mode .topbar {
+  background: #101a2b !important;
+  border-color: #30445e !important;
+  color: #eef5ff !important;
+}
+</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Terms of Use and Disclaimer for Network Command Ref.">
+<title>Terms of Use and Disclaimer · Network Command Ref</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site-ui.css?v=20261218-22">
+<link rel="stylesheet" href="/staging-redesign-v1.css?v=2">
+<link rel="stylesheet" href="/staging-redesign-v2.css?v=1">
+<link rel="stylesheet" href="/staging-premium-v3.css?v=1">
+</head>
+
+<body>
+<header class="topbar">
+  <a class="brand" href="https://networkcommandref.com/">
+    <span class="brand-mark">N</span>
+    <span>Network Command Ref</span>
+  </a>
+  <nav class="topnav">
+    <a href="https://design.ethanhomelab.com/">Calculators</a>
+    <a href="https://about.networkcommandref.com/">About</a>
+  </nav>
+</header>
+
+<main class="doc" style="max-width:850px;margin:0 auto;padding:70px 24px;">
+<h1>Terms of Use and Disclaimer</h1>
+<p><strong>Last updated:</strong> December 18, 2026</p>
+
+<h2>Acceptance of These Terms</h2>
+
+<p>
+By accessing or using Network Command Ref, you agree to follow these Terms of
+Use and Disclaimer. If you do not agree with these terms, please do not use
+the website.
+</p>
+
+<h2>About Network Command Ref</h2>
+
+<p>
+Network Command Ref provides networking references, educational material,
+networking calculators, study resources, and related tools. The website is
+intended for educational and informational purposes.
+</p>
+
+<h2>Educational Disclaimer</h2>
+
+<p>
+The information, commands, examples, explanations, and calculator results on
+this website are provided for general educational and informational purposes
+only. They are not professional IT, cybersecurity, engineering, legal,
+financial, or other professional advice.
+</p>
+
+<p>
+Always verify commands, calculations, configurations, and procedures in official
+vendor documentation and in a safe testing environment before using them on
+production systems. You are responsible for confirming that any command or
+configuration is appropriate for your equipment, software version, network,
+and environment.
+</p>
+
+<h2>Calculator Disclaimer</h2>
+
+<p>
+Networking calculators are provided as helpful reference tools. Although we
+aim to provide accurate results, calculations may contain errors, limitations,
+or assumptions. Network Command Ref does not guarantee that every result is
+complete, current, or suitable for a particular network design.
+</p>
+
+<h2>Accounts</h2>
+
+<p>
+Some features may require an account. You are responsible for keeping your
+account information secure and for activity performed through your account.
+You must provide accurate information when creating an account and must not
+use another person's account without permission.
+</p>
+
+<p>
+You may use Google Sign-In where available. Account information and saved
+progress are handled according to our
+<a href="https://about.networkcommandref.com/privacy.html">
+Privacy Policy</a>.
+</p>
+
+<h2>Acceptable Use</h2>
+
+<p>You agree not to:</p>
+
+<ul>
+<li>Use the website for unlawful, fraudulent, abusive, or harmful activity.</li>
+<li>Attempt to interfere with the website, its servers, or its security.</li>
+<li>Attempt to access another user's account or private information.</li>
+<li>Upload malicious code or content.</li>
+<li>Copy, scrape, redistribute, or commercially exploit substantial portions of
+the website without permission.</li>
+</ul>
+
+<h2>Intellectual Property</h2>
+
+<p>
+The Network Command Ref name, branding, original written material, page
+design, code, and other website content belong to Network Command Ref or are
+used with permission, unless otherwise stated.
+</p>
+
+<p>
+You may use the website for personal and educational reference. You may not
+reproduce or redistribute substantial portions of the website without written
+permission.
+</p>
+
+<h2>Third-Party Services and Links</h2>
+
+<p>
+The website may use or link to third-party services, including Google
+authentication, advertising services, Cloudflare, vendor documentation,
+YouTube, and other external websites. Third-party services are governed by
+their own terms and privacy policies.
+</p>
+
+<p>
+Network Command Ref does not control and is not responsible for the content,
+availability, accuracy, security, or privacy practices of third-party
+websites.
+</p>
+
+<h2>Availability and Changes</h2>
+
+<p>
+We may update, change, suspend, or discontinue any part of the website or its
+features at any time. We do not guarantee that the website will always be
+available, uninterrupted, secure, or error-free.
+</p>
+
+<h2>Disclaimer of Warranties</h2>
+
+<p>
+The website and its content are provided on an “as is” and “as available”
+basis. To the fullest extent permitted by law, Network Command Ref disclaims
+all warranties, express or implied, including warranties of accuracy,
+reliability, availability, fitness for a particular purpose, and
+non-infringement.
+</p>
+
+<h2>Limitation of Liability</h2>
+
+<p>
+To the fullest extent permitted by law, Network Command Ref and its operator
+will not be responsible for any direct, indirect, incidental, special,
+consequential, or other loss resulting from or related to use of, or inability
+to use, the website, its calculators, its content, or any commands or
+configurations obtained from the website.
+</p>
+
+<h2>Account Termination</h2>
+
+<p>
+We may suspend or terminate access to an account or the website if necessary
+to protect the website, other users, or our services, or if these terms are
+violated. You may stop using the website at any time and may delete your
+account through Account settings where that feature is available.
+</p>
+
+<h2>Privacy</h2>
+
+<p>
+Our collection and use of information are described in the
+<a href="https://about.networkcommandref.com/privacy.html">
+Privacy Policy</a>.
+</p>
+
+<h2>Changes to These Terms</h2>
+
+<p>
+We may update these Terms of Use and Disclaimer from time to time. Updated
+terms will be posted on this page with a new revision date. Continued use of
+the website after changes are posted means you accept the updated terms.
+</p>
+
+<h2>Contact</h2>
+
+<p>
+Questions about these terms may be sent to
+<a href="mailto:ethanroche23@gmail.com">ethanroche23@gmail.com</a>.
+</p>
+
+<p>
+<a href="https://about.networkcommandref.com/privacy.html">
+Privacy Policy</a> ·
+<a href="https://about.networkcommandref.com/contact.html">
+Contact</a>
+</p>
+</main>
+
+<footer>
+<span>Network Command Ref</span>
+<span>Practical networking tools and references.</span>
+</footer>
+
+<script src="/auth.js?v=20261218-1"></script>
+<script src="/site-ui.js?v=20261218-21"></script>
+<script src="/site-header.js?v=20261218-16"></script>
+<script src="/staging-shared-brand-v1.js?v=3"></script>
+</body>
+</html>
