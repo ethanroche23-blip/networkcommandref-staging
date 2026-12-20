@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script id="ncr-theme-init">
+(function () {
+  try {
+    var theme = "";
+
+    var cookies = document.cookie.split("; ");
+
+    for (var i = 0; i < cookies.length; i++) {
+      if (cookies[i].indexOf("ncr_theme=") === 0) {
+        theme = cookies[i].split("=")[1];
+        break;
+      }
+    }
+
+    if (!theme) {
+      try {
+        theme = localStorage.getItem("ncr_theme") || "";
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      try {
+        for (var j = 0; j < localStorage.length; j++) {
+          var key = localStorage.key(j);
+
+          if (key && key.indexOf("ncr_theme_user_") === 0) {
+            theme = localStorage.getItem(key) || "";
+            break;
+          }
+        }
+
+        if (!theme && localStorage.getItem("ccst-dark-mode") === "true") {
+          theme = "dark";
+        }
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      for (var k = 0; k < cookies.length; k++) {
+        if (cookies[k].indexOf("ncr_theme_user_") === 0) {
+          theme = cookies[k].split("=")[1];
+          break;
+        }
+      }
+    }
+
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+      );
+    }
+  } catch (error) {}
+})();
+</script>
+
+<style id="ncr-theme-critical">
+html[data-theme="dark"],
+html.dark-mode {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #131f31;
+  --panel2: #1b2b42;
+  --text: #eef5ff;
+  --muted: #aebbd0;
+  --line: #30445e;
+  --accent: #62a5ff;
+}
+
+html[data-theme="dark"] body,
+html.dark-mode body {
+  background: #0b1220 !important;
+  color: #eef5ff !important;
+}
+
+html[data-theme="dark"] .topbar,
+html.dark-mode .topbar {
+  background: #101a2b !important;
+  border-color: #30445e !important;
+  color: #eef5ff !important;
+}
+</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPv4 & IPv6 Subnet Calculator · Network Command Ref</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site-ui.css?v=20261218-22">
+<style>
+.tool-page{max-width:900px;margin:auto;padding:80px 24px}
+.tool-page h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.06em}
+.tool-page p{color:var(--muted);font-size:18px}
+.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:30px}
+.tool-tabs{display:flex;gap:8px;margin-bottom:24px}
+.tool-tabs button,.tool-form button{padding:11px 16px;border-radius:8px;border:1px solid var(--line);font-weight:700;cursor:pointer}
+.tool-tabs .active,.tool-form button{background:var(--accent);color:white}
+.tool-form{display:grid;grid-template-columns:1fr 130px auto;gap:12px;align-items:end}
+.tool-form label{display:grid;gap:7px;font-weight:700}
+.tool-form input,.tool-form select{padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.result{padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.result small{display:block;color:var(--muted);margin-bottom:6px}
+.result code{color:var(--text);word-break:break-word}
+.error{color:#c0392b;font-weight:700;min-height:24px}
+@media(max-width:700px){.tool-form,.results{grid-template-columns:1fr}}
+</style>
+    <link rel="stylesheet" href="/calculator-shared-header-v7.css?v=exact-header-v4">
+    <link rel="stylesheet" href="/staging-calculator-header-exact-v1.css?v=nav-arrows-v13">
+</head>
+<body class="staging-calculator-page">  <header class="topbar cinematic-header">
+    <a class="brand" href="https://design.ethanhomelab.com" aria-label="Network Command Reference"><span class="brand-network-icon" aria-hidden="true">
+<svg viewBox="0 0 48 42" role="img" focusable="false">
+<path d="M24 7 8 34M24 7l16 27M8 34h32" />
+<circle cx="24" cy="7" r="5" />
+<circle cx="8" cy="34" r="5" />
+<circle cx="40" cy="34" r="5" />
+</svg>
+</span>
+<span class="brand-wordmark">Network Command <em>Reference</em></span>
+</a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="/cisco/">Commands</a>
+      <a href="/ccna/">Study</a>
+      <a href="/subnet.html">Topics</a>
+      <a href="https://about.networkcommandref.com/">About</a>
+    </nav>
+  </header>
+    
+
+<main class="tool-page">
+<p class="eyebrow">NETWORKING TOOLS</p>
+<h1>IPv4 and IPv6 subnet calculator.</h1>
+<p>Calculate network ranges, masks, broadcast addresses, and address counts.</p>
+
+<section class="tool-card">
+<div class="tool-tabs">
+<button id="v4tab" class="active" type="button">IPv4</button>
+<button id="v6tab" type="button">IPv6</button>
+</div>
+
+<div id="v4">
+<div class="tool-form">
+<label>IPv4 address<input id="v4ip" value="192.168.10.25"></label>
+<label>Prefix<select id="v4prefix"></select></label>
+<button id="v4go" type="button">Calculate</button>
+</div>
+<p id="v4error" class="error"></p>
+<div id="v4results" class="results"></div>
+</div>
+
+<div id="v6" hidden>
+<div class="tool-form">
+<label>IPv6 address<input id="v6ip" value="2001:db8:1234::25"></label>
+<label>Prefix<select id="v6prefix"></select></label>
+<button id="v6go" type="button">Calculate</button>
+</div>
+<p id="v6error" class="error"></p>
+<div id="v6results" class="results"></div>
+</div>
+</section>
+
+<section class="tool-card tool-info">
+<h2>How the subnet calculator works</h2>
+
+<p>
+Enter an IPv4 or IPv6 address and select a network prefix. The calculator
+determines the network range and displays the information most commonly used
+when planning or troubleshooting a network.
+</p>
+
+<h3>IPv4 calculations</h3>
+
+<p>
+For IPv4 networks, the calculator shows the network address, subnet mask, first
+usable address, last usable address, broadcast address, total addresses, and
+usable addresses.
+</p>
+
+<p>
+For example, the address <code>192.168.10.25/24</code> belongs to the
+<code>192.168.10.0/24</code> network. That network contains 256 total
+addresses, with 254 traditionally usable host addresses.
+</p>
+
+<h3>IPv6 calculations</h3>
+
+<p>
+For IPv6 networks, the calculator shows the network prefix, first address, last
+address, and the size of the address range. IPv6 networks do not use a
+broadcast address in the same way IPv4 networks do.
+</p>
+
+<h3>Understanding prefixes</h3>
+
+<p>
+The prefix length identifies how many bits belong to the network portion of the
+address. An IPv4 <code>/24</code> prefix leaves 8 host bits and provides 256
+addresses. An IPv6 <code>/64</code> prefix is commonly used for a single IPv6
+network segment.
+</p>
+
+<h2>Common subnetting uses</h2>
+
+<ul>
+<li>Planning address space for users, servers, and network devices.</li>
+<li>Finding the network and broadcast address for an IPv4 subnet.</li>
+<li>Checking whether an address belongs to a particular network.</li>
+<li>Estimating the number of available addresses.</li>
+<li>Reviewing IPv6 network boundaries and address ranges.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+
+<h3>What is a subnet mask?</h3>
+<p>
+A subnet mask identifies which portion of an IPv4 address represents the
+network and which portion represents hosts. The prefix length, such as
+<code>/24</code>, is another way to describe the same boundary.
+</p>
+
+<h3>What is CIDR notation?</h3>
+<p>
+CIDR notation combines an IP address with a prefix length, such as
+<code>10.0.0.0/8</code> or <code>2001:db8::/32</code>. It is used to describe
+the size and boundary of a network.
+</p>
+
+<h3>Are calculator results a replacement for network testing?</h3>
+<p>
+No. Calculator results should be reviewed against your network design, device
+configuration, and official vendor documentation before being used in a
+production environment.
+</p>
+</section>
+
+</main>
+
+<footer id="about"><span>Network Command Ref</span><span>Practical networking tools and references.</span></footer>
+<script src="/auth.js?v=20261217-5"></script>
+
+
+<script>
+for(let i=0;i<=32;i++)v4prefix.add(new Option("/"+i,i));
+for(let i=0;i<=128;i++)v6prefix.add(new Option("/"+i,i));
+v4prefix.value=24;v6prefix.value=64;
+
+function box(target,data){target.innerHTML=Object.entries(data).map(([k,v])=>`<div class="result"><small>${k}</small><code>${v}</code></div>`).join("")}
+function ip4(s){let a=s.split(".");if(a.length!=4||a.some(x=>!/^\d+$/.test(x)||+x>255))throw Error("Enter a valid IPv4 address.");return a.reduce((n,x)=>(n<<8n)+BigInt(x),0n)}
+function out4(n){return[24n,16n,8n,0n].map(x=>Number(n>>x&255n)).join(".")}
+function calc4(){try{v4error.textContent="";let p=+v4prefix.value,h=32-p,m=p?((1n<<BigInt(p))-1n)<<BigInt(h):0n,n=ip4(v4ip.value)&m,b=n+(1n<<BigInt(h))-1n,t=1n<<BigInt(h);box(v4results,{"Network":out4(n)+"/"+p,"Subnet mask":out4(m),"First usable":out4(t>2n?n+1n:n),"Last usable":out4(t>2n?b-1n:b),"Broadcast":out4(b),"Total addresses":t.toString(),"Usable addresses":(t>2n?t-2n:t).toString()})}catch(e){v4error.textContent=e.message;v4results.innerHTML=""}}
+function ip6(s){let a=s.toLowerCase().split("::");if(a.length>2)throw Error("Enter a valid IPv6 address.");let l=a[0]?a[0].split(":"):[],r=a[1]?a[1].split(":"):[],m=8-l.length-r.length;if(m<0||(a.length==1&&m!=0))throw Error("Enter a valid IPv6 address.");let g=[...l,...Array(m).fill("0"),...r];if(g.length!=8||g.some(x=>!/^[0-9a-f]{1,4}$/.test(x)))throw Error("Enter a valid IPv6 address.");return g.reduce((n,x)=>(n<<16n)+BigInt("0x"+x),0n)}
+function out6(n){return Array.from({length:8},(_,i)=>(n>>BigInt((7-i)*16)&65535n).toString(16)).join(":")}
+function calc6(){try{v6error.textContent="";let p=+v6prefix.value,h=128-p,m=p?((1n<<BigInt(p))-1n)<<BigInt(h):0n,n=ip6(v6ip.value)&m,b=n+(1n<<BigInt(h))-1n;box(v6results,{"Network prefix":out6(n)+"/"+p,"First address":out6(n),"Last address":out6(b),"Address count":"2^"+h})}catch(e){v6error.textContent=e.message;v6results.innerHTML=""}}
+v4go.onclick=calc4;v6go.onclick=calc6;calc4();calc6();
+v4tab.onclick=()=>{v4.hidden=false;v6.hidden=true;v4tab.classList.add("active");v6tab.classList.remove("active")}
+v6tab.onclick=()=>{v4.hidden=true;v6.hidden=false;v6tab.classList.add("active");v4tab.classList.remove("active")}
+</script>
+
+
+<script src="/site-ui.js?v=20261217-19"></script>
+<script src="/site-header.js?v=20261218-v20"></script>
+<script src="/staging-logo-link-fix-v20.js?v=20"></script>
+<script src="/staging-topnav-destinations-v25.js?v=28"></script>
+<script src="/staging-remove-fortinet-v29.js?v=29"></script>
+<script src="/staging-shared-brand-v1.js?v=3"></script>
+<script id="staging-final-dropdown-destinations-v23">
+(function () {
+  var destinations = {
+    "IPv4 & IPv6 Subnet Calculator": "/subnet.html",
+    "Wildcard Mask Calculator": "/wildcard.html",
+    "CIDR Range Calculator": "/cidr.html",
+    "VLSM Calculator": "/vlsm.html",
+    "Subnet Comparison Tool": "/compare.html",
+    "IPv6 Compressor / Expander": "/ipv6.html",
+    "IPv4 Binary Calculator": "/binary.html",
+    "VLAN Calculator": "/vlan.html",
+    "Bandwidth Calculator": "/bandwidth.html",
+    "TCP / UDP Port Reference": "/ports.html",
+    "Cisco ACL Calculator": "/acl.html"
+  };
+  function fixDropdownLinks() {
+    document.querySelectorAll("header .nav-dropdown a").forEach(function (link) {
+      var label = (link.textContent || "").replace(/\s+/g, " ").trim();
+      Object.keys(destinations).forEach(function (name) {
+        if (label === name) link.href = "https://design.ethanhomelab.com" + destinations[name];
+      });
+    });
+  }
+  fixDropdownLinks();
+  document.addEventListener("DOMContentLoaded", fixDropdownLinks);
+  window.addEventListener("load", fixDropdownLinks);
+  new MutationObserver(fixDropdownLinks).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+</body>
+</html>
