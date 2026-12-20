@@ -13,28 +13,75 @@ jobs:
       - name: Download repository code
         uses: actions/checkout@v4
 
-      - name: Deploy files to staging website
+      - name: Deploy repository files
         run: |
           rsync -a --delete \
             --exclude='.git' \
             --exclude='.github' \
             ./ /var/www/staging-networkcommandref/
 
-      - name: Place homepage at website root
+      - name: Publish homepage
         run: |
           test -f "Home Page/index.html"
           cp "Home Page/index.html" \
             /var/www/staging-networkcommandref/index.html
 
-      - name: Publish calculator pages at website root
+      - name: Publish calculator directory
         run: |
-          test -f "Calculators/calculators.html"
-          rsync -a \
-            "Calculators/" \
-            /var/www/staging-networkcommandref/
+          test -f "Calculators/Calculators.html"
+          cp "Calculators/Calculators.html" \
+            /var/www/staging-networkcommandref/calculators.html
 
-      - name: Verify deployment directory
+      - name: Publish calculator pages
+        run: |
+          test -f "Calculators/Bandwidth Calculator.html"
+          test -f "Calculators/CIDR Range Calculator.html"
+          test -f "Calculators/Cisco ACL Calculator.html"
+          test -f "Calculators/IPv4 & IPv6 Subnet Calculator.html"
+          test -f "Calculators/IPv4 Binary Calculator.html"
+          test -f "Calculators/IPv6 Compressor-Expander.html"
+          test -f "Calculators/Subnet Comparison Tool.html"
+          test -f "Calculators/TCP-UDP Port Reference.html"
+          test -f "Calculators/VLAN Calculator.html"
+          test -f "Calculators/VLSM Calculator.html"
+          test -f "Calculators/Wildcard Mask Calculator.html"
+
+          cp "Calculators/Bandwidth Calculator.html" \
+            /var/www/staging-networkcommandref/bandwidth.html
+
+          cp "Calculators/CIDR Range Calculator.html" \
+            /var/www/staging-networkcommandref/cidr.html
+
+          cp "Calculators/Cisco ACL Calculator.html" \
+            /var/www/staging-networkcommandref/acl.html
+
+          cp "Calculators/IPv4 & IPv6 Subnet Calculator.html" \
+            /var/www/staging-networkcommandref/subnet.html
+
+          cp "Calculators/IPv4 Binary Calculator.html" \
+            /var/www/staging-networkcommandref/binary.html
+
+          cp "Calculators/IPv6 Compressor-Expander.html" \
+            /var/www/staging-networkcommandref/ipv6.html
+
+          cp "Calculators/Subnet Comparison Tool.html" \
+            /var/www/staging-networkcommandref/compare.html
+
+          cp "Calculators/TCP-UDP Port Reference.html" \
+            /var/www/staging-networkcommandref/ports.html
+
+          cp "Calculators/VLAN Calculator.html" \
+            /var/www/staging-networkcommandref/vlan.html
+
+          cp "Calculators/VLSM Calculator.html" \
+            /var/www/staging-networkcommandref/vlsm.html
+
+          cp "Calculators/Wildcard Mask Calculator.html" \
+            /var/www/staging-networkcommandref/wildcard.html
+
+      - name: Verify deployment
         run: |
           test -f /var/www/staging-networkcommandref/index.html
           test -f /var/www/staging-networkcommandref/calculators.html
-          echo "Staging deployment completed"
+          test -f /var/www/staging-networkcommandref/cidr.html
+          echo "Staging deployment completed successfully"
