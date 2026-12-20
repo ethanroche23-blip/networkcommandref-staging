@@ -1,0 +1,26 @@
+name: Deploy staging website
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Download repository code
+        uses: actions/checkout@v4
+
+      - name: Deploy files to staging website
+        run: |
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='.github' \
+            ./ /var/www/staging-networkcommandref/
+
+      - name: Verify deployment directory
+        run: |
+          test -f /var/www/staging-networkcommandref/index.html
+          echo "Staging deployment completed"
