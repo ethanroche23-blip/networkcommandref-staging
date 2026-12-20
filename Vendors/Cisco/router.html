@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script id="ncr-theme-init">
+(function () {
+  try {
+    var theme = "";
+
+    var cookies = document.cookie.split("; ");
+
+    for (var i = 0; i < cookies.length; i++) {
+      if (cookies[i].indexOf("ncr_theme=") === 0) {
+        theme = cookies[i].split("=")[1];
+        break;
+      }
+    }
+
+    if (!theme) {
+      try {
+        theme = localStorage.getItem("ncr_theme") || "";
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      try {
+        for (var j = 0; j < localStorage.length; j++) {
+          var key = localStorage.key(j);
+
+          if (key && key.indexOf("ncr_theme_user_") === 0) {
+            theme = localStorage.getItem(key) || "";
+            break;
+          }
+        }
+
+        if (!theme && localStorage.getItem("ccst-dark-mode") === "true") {
+          theme = "dark";
+        }
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      for (var k = 0; k < cookies.length; k++) {
+        if (cookies[k].indexOf("ncr_theme_user_") === 0) {
+          theme = cookies[k].split("=")[1];
+          break;
+        }
+      }
+    }
+
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+      );
+    }
+  } catch (error) {}
+})();
+</script>
+
+<style id="ncr-theme-critical">
+html[data-theme="dark"],
+html.dark-mode {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #131f31;
+  --panel2: #1b2b42;
+  --text: #eef5ff;
+  --muted: #aebbd0;
+  --line: #30445e;
+  --accent: #62a5ff;
+}
+
+html[data-theme="dark"] body,
+html.dark-mode body {
+  background: #0b1220 !important;
+  color: #eef5ff !important;
+}
+
+html[data-theme="dark"] .topbar,
+html.dark-mode .topbar {
+  background: #101a2b !important;
+  border-color: #30445e !important;
+  color: #eef5ff !important;
+}
+</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cisco Routers · Network Command Ref</title><link rel="stylesheet" href="styles.css?v=cisco-dark-2"><link rel="stylesheet" href="/site-ui.css?v=20261218-22">
+<link rel="stylesheet" href="/staging-redesign-v1.css?v=2">
+<link rel="stylesheet" href="/staging-redesign-v2.css?v=1">
+<link rel="stylesheet" href="/staging-premium-v3.css?v=1">
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="https://networkcommandref.com/">
+<span class="brand-mark">N</span>
+<span>Network Command Ref</span>
+</a>
+<nav class="topnav" aria-label="Primary navigation">
+<div class="nav-menu">
+<button class="nav-trigger" type="button">Vendors <span>⌄</span></button>
+<div class="nav-dropdown">
+<a href="https://cisco.networkcommandref.com/">Cisco</a>
+<span class="menu-disabled">Fortinet</span>
+</div>
+</div>
+<div class="nav-menu">
+<button class="nav-trigger" type="button">Certifications <span>⌄</span></button>
+<div class="nav-dropdown">
+<span class="menu-disabled">Cisco Certifications</span>
+<a href="https://ccst.networkcommandref.com/">CCST</a>
+<a href="https://ccna.networkcommandref.com/">CCNA</a>
+</div>
+</div>
+<a href="https://networkcommandref.com/#about">About</a>
+</nav>
+</header>
+<main class="docs-layout"><aside class="sidebar"><p class="eyebrow">CISCO</p><label class="device-select-label" for="cisco-section">Cisco section</label>
+<select class="device-select" id="cisco-section" onchange="window.location.href=this.value">
+  <option value="/index.html">Switches</option>
+  <option value="/router.html">Routers</option>
+  <option value="/firewall.html">Firewalls</option>
+  <option value="/wireless.html">Wireless</option>
+  <option value="/sdwan.html">SD-WAN</option>
+</select><a class="side-active" href="#interfaces">Interfaces</a><a href="#static">Static routes</a><a href="#ospf">OSPF</a><a href="#bgp">BGP</a><a href="#nat">NAT</a><a href="#dhcp">DHCP relay</a><a href="#verify">Verification</a></aside>
+<article class="doc"><p class="breadcrumbs"><a href="https://networkcommandref.com">Home</a> / Cisco / Routers</p><p class="eyebrow">CISCO ROUTERS</p><h1>Router configuration references</h1><p class="lead">Common Cisco IOS and IOS XE router configuration patterns, with verification commands.</p>
+<section class="doc-section" id="interfaces"><div class="section-heading"><h2>Configure an interface</h2><span class="badge">Interfaces</span></div><div class="code-wrap"><button class="copy" data-copy="router-interface">Copy</button><pre id="router-interface"><code>configure terminal
+interface gigabitEthernet 0/0/0
+ description WAN uplink
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+end
+show ip interface brief</code></pre></div></section>
+<section class="doc-section" id="static"><div class="section-heading"><h2>Configure a static route</h2><span class="badge">Routing</span></div><div class="code-wrap"><button class="copy" data-copy="router-static">Copy</button><pre id="router-static"><code>configure terminal
+ip route 10.20.0.0 255.255.0.0 203.0.113.1
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+end
+show ip route static</code></pre></div></section>
+<section class="doc-section" id="ospf"><div class="section-heading"><h2>Configure OSPF</h2><span class="badge">Routing</span></div><div class="code-wrap"><button class="copy" data-copy="router-ospf">Copy</button><pre id="router-ospf"><code>configure terminal
+router ospf 1
+ router-id 1.1.1.1
+ network 10.20.0.0 0.0.255.255 area 0
+ passive-interface default
+ no passive-interface gigabitEthernet 0/0/0
+end
+show ip ospf neighbor
+show ip route ospf</code></pre></div></section>
+<section class="doc-section" id="bgp"><div class="section-heading"><h2>Configure eBGP</h2><span class="badge">Routing</span></div><div class="code-wrap"><button class="copy" data-copy="router-bgp">Copy</button><pre id="router-bgp"><code>configure terminal
+router bgp 65001
+ bgp router-id 1.1.1.1
+ neighbor 203.0.113.1 remote-as 65002
+ address-family ipv4
+  neighbor 203.0.113.1 activate
+  network 10.20.0.0 mask 255.255.0.0
+ exit-address-family
+end
+show ip bgp summary</code></pre></div></section>
+<section class="doc-section" id="nat"><div class="section-heading"><h2>Configure PAT overload</h2><span class="badge">NAT</span></div><div class="code-wrap"><button class="copy" data-copy="router-nat">Copy</button><pre id="router-nat"><code>configure terminal
+access-list 10 permit 10.20.0.0 0.0.255.255
+interface gigabitEthernet 0/0/0
+ ip nat outside
+interface gigabitEthernet 0/0/1
+ ip nat inside
+ip nat inside source list 10 interface gigabitEthernet 0/0/0 overload
+end
+show ip nat translations</code></pre></div></section>
+<section class="doc-section" id="dhcp"><div class="section-heading"><h2>Configure DHCP relay</h2><span class="badge">Services</span></div><div class="code-wrap"><button class="copy" data-copy="router-dhcp">Copy</button><pre id="router-dhcp"><code>configure terminal
+interface gigabitEthernet 0/0/1
+ ip helper-address 10.20.0.10
+end
+show running-config interface gigabitEthernet 0/0/1</code></pre></div></section>
+<section class="doc-section" id="verify"><div class="section-heading"><h2>Router verification</h2><span class="badge">Operations</span></div><div class="code-wrap"><button class="copy" data-copy="router-verify">Copy</button><pre id="router-verify"><code>show version
+show running-config
+show ip interface brief
+show ip route
+show cdp neighbors detail
+show lldp neighbors detail
+show interfaces counters errors</code></pre></div></section>
+</article></main><script src="app.js"></script>
+<script id="cisco-section-sync">
+(function () {
+  function syncCiscoSection() {
+    const select = document.getElementById("cisco-section");
+    if (!select) return;
+
+    const file = window.location.pathname.endsWith("/")
+      ? "index.html"
+      : window.location.pathname.split("/").pop();
+
+    const value = "/" + file;
+    if ([...select.options].some(option => option.value === value)) {
+      select.value = value;
+    }
+  }
+
+  window.addEventListener("load", syncCiscoSection);
+  setTimeout(syncCiscoSection, 300);
+})();
+</script>
+
+<script src="/auth.js?v=20261217-5"></script>
+<script src="/site-ui.js?v=20261218-21"></script>
+<script src="/site-header.js?v=20261218-17"></script>
+
+<script id="ncr-login-subdomain-gate">
+(function () {
+  const guest = document.cookie.includes("ncr_guest=1");
+
+  if (guest) {
+    localStorage.setItem("ncr_guest", "1");
+    return;
+  }
+
+  function checkLogin() {
+    if (!window.NCRAuth) {
+      setTimeout(checkLogin, 200);
+      return;
+    }
+
+    NCRAuth.me().then(result => {
+      if (!result.user && !document.cookie.includes("ncr_guest=1")) {
+        const returnTo = encodeURIComponent(window.location.href);
+        window.location.replace(
+          "https://login.networkcommandref.com/?return=" + returnTo
+        );
+      }
+    }).catch(() => {});
+  }
+
+  checkLogin();
+})();
+</script>
+
+<script src="/staging-shared-brand-v1.js?v=3"></script>
+</body></html>

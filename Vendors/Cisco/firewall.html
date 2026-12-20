@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script id="ncr-theme-init">
+(function () {
+  try {
+    var theme = "";
+
+    var cookies = document.cookie.split("; ");
+
+    for (var i = 0; i < cookies.length; i++) {
+      if (cookies[i].indexOf("ncr_theme=") === 0) {
+        theme = cookies[i].split("=")[1];
+        break;
+      }
+    }
+
+    if (!theme) {
+      try {
+        theme = localStorage.getItem("ncr_theme") || "";
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      try {
+        for (var j = 0; j < localStorage.length; j++) {
+          var key = localStorage.key(j);
+
+          if (key && key.indexOf("ncr_theme_user_") === 0) {
+            theme = localStorage.getItem(key) || "";
+            break;
+          }
+        }
+
+        if (!theme && localStorage.getItem("ccst-dark-mode") === "true") {
+          theme = "dark";
+        }
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      for (var k = 0; k < cookies.length; k++) {
+        if (cookies[k].indexOf("ncr_theme_user_") === 0) {
+          theme = cookies[k].split("=")[1];
+          break;
+        }
+      }
+    }
+
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+      );
+    }
+  } catch (error) {}
+})();
+</script>
+
+<style id="ncr-theme-critical">
+html[data-theme="dark"],
+html.dark-mode {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #131f31;
+  --panel2: #1b2b42;
+  --text: #eef5ff;
+  --muted: #aebbd0;
+  --line: #30445e;
+  --accent: #62a5ff;
+}
+
+html[data-theme="dark"] body,
+html.dark-mode body {
+  background: #0b1220 !important;
+  color: #eef5ff !important;
+}
+
+html[data-theme="dark"] .topbar,
+html.dark-mode .topbar {
+  background: #101a2b !important;
+  border-color: #30445e !important;
+  color: #eef5ff !important;
+}
+</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cisco Firewalls · Network Command Ref</title><link rel="stylesheet" href="styles.css?v=cisco-dark-2"><link rel="stylesheet" href="/site-ui.css?v=20261218-22">
+<link rel="stylesheet" href="/staging-redesign-v1.css?v=2">
+<link rel="stylesheet" href="/staging-redesign-v2.css?v=1">
+<link rel="stylesheet" href="/staging-premium-v3.css?v=1">
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="https://networkcommandref.com/">
+<span class="brand-mark">N</span>
+<span>Network Command Ref</span>
+</a>
+<nav class="topnav" aria-label="Primary navigation">
+<div class="nav-menu">
+<button class="nav-trigger" type="button">Vendors <span>⌄</span></button>
+<div class="nav-dropdown">
+<a href="https://cisco.networkcommandref.com/">Cisco</a>
+<span class="menu-disabled">Fortinet</span>
+</div>
+</div>
+<div class="nav-menu">
+<button class="nav-trigger" type="button">Certifications <span>⌄</span></button>
+<div class="nav-dropdown">
+<span class="menu-disabled">Cisco Certifications</span>
+<a href="https://ccst.networkcommandref.com/">CCST</a>
+<a href="https://ccna.networkcommandref.com/">CCNA</a>
+</div>
+</div>
+<a href="https://networkcommandref.com/#about">About</a>
+</nav>
+</header>
+<main class="docs-layout"><aside class="sidebar"><p class="eyebrow">CISCO</p><h2>ASA / FTD</h2><label class="device-select-label" for="cisco-section">Cisco section</label>
+<select class="device-select" id="cisco-section" onchange="window.location.href=this.value">
+  <option value="/index.html">Switches</option>
+  <option value="/router.html">Routers</option>
+  <option value="/firewall.html">Firewalls</option>
+  <option value="/wireless.html">Wireless</option>
+  <option value="/sdwan.html">SD-WAN</option>
+</select><a class="side-active" href="#interfaces">Interfaces</a><a href="#objects">Objects</a><a href="#acl">Access rules</a><a href="#nat">NAT</a><a href="#vpn">VPN</a><a href="#verify">Verification</a></aside>
+<article class="doc"><p class="breadcrumbs"><a href="https://networkcommandref.com">Home</a> / Cisco / Firewalls</p><p class="eyebrow">CISCO FIREWALLS</p><h1>Firewall configuration references</h1><p class="lead">Common Cisco ASA-style firewall patterns. Syntax varies between ASA and FTD, so verify the target platform before applying changes.</p>
+<section class="doc-section" id="interfaces"><div class="section-heading"><h2>Configure security interfaces</h2><span class="badge">Interfaces</span></div><div class="code-wrap"><button class="copy" data-copy="fw-interface">Copy</button><pre id="fw-interface"><code>configure terminal
+interface GigabitEthernet0/0
+ nameif outside
+ security-level 0
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/1
+ nameif inside
+ security-level 100
+ ip address 10.20.0.1 255.255.255.0
+ no shutdown
+end
+show interface ip brief</code></pre></div></section>
+<section class="doc-section" id="objects"><div class="section-heading"><h2>Network objects</h2><span class="badge">Objects</span></div><div class="code-wrap"><button class="copy" data-copy="fw-objects">Copy</button><pre id="fw-objects"><code>configure terminal
+object network INSIDE-NET
+ subnet 10.20.0.0 255.255.255.0
+ description Internal network
+object network WEB-SERVER
+ host 10.20.0.50
+end
+show run object</code></pre></div></section>
+<section class="doc-section" id="acl"><div class="section-heading"><h2>Access rule</h2><span class="badge">Security</span></div><div class="code-wrap"><button class="copy" data-copy="fw-acl">Copy</button><pre id="fw-acl"><code>configure terminal
+access-list OUTSIDE-IN extended permit tcp any object WEB-SERVER eq 443
+access-group OUTSIDE-IN in interface outside
+end
+show access-list OUTSIDE-IN</code></pre></div></section>
+<section class="doc-section" id="nat"><div class="section-heading"><h2>Dynamic PAT</h2><span class="badge">NAT</span></div><div class="code-wrap"><button class="copy" data-copy="fw-nat">Copy</button><pre id="fw-nat"><code>configure terminal
+object network INSIDE-NET
+ subnet 10.20.0.0 255.255.255.0
+ nat (inside,outside) dynamic interface
+end
+show xlate
+show nat detail</code></pre></div></section>
+<section class="doc-section" id="vpn"><div class="section-heading"><h2>VPN verification</h2><span class="badge">VPN</span></div><div class="code-wrap"><button class="copy" data-copy="fw-vpn">Copy</button><pre id="fw-vpn"><code>show crypto ikev2 sa
+show crypto ipsec sa
+show vpn-sessiondb summary
+packet-tracer input inside tcp 10.20.0.25 12345 10.20.0.50 443</code></pre></div></section>
+<section class="doc-section" id="verify"><div class="section-heading"><h2>Firewall verification</h2><span class="badge">Operations</span></div><div class="code-wrap"><button class="copy" data-copy="fw-verify">Copy</button><pre id="fw-verify"><code>show version
+show running-config
+show conn
+show arp
+show route
+show logging</code></pre></div></section>
+</article></main><script src="app.js"></script>
+<script id="cisco-section-sync">
+(function () {
+  function syncCiscoSection() {
+    const select = document.getElementById("cisco-section");
+    if (!select) return;
+
+    const file = window.location.pathname.endsWith("/")
+      ? "index.html"
+      : window.location.pathname.split("/").pop();
+
+    const value = "/" + file;
+    if ([...select.options].some(option => option.value === value)) {
+      select.value = value;
+    }
+  }
+
+  window.addEventListener("load", syncCiscoSection);
+  setTimeout(syncCiscoSection, 300);
+})();
+</script>
+
+<script src="/auth.js?v=20261217-5"></script>
+<script src="/site-ui.js?v=20261218-21"></script>
+<script src="/site-header.js?v=20261218-17"></script>
+
+<script id="ncr-login-subdomain-gate">
+(function () {
+  const guest = document.cookie.includes("ncr_guest=1");
+
+  if (guest) {
+    localStorage.setItem("ncr_guest", "1");
+    return;
+  }
+
+  function checkLogin() {
+    if (!window.NCRAuth) {
+      setTimeout(checkLogin, 200);
+      return;
+    }
+
+    NCRAuth.me().then(result => {
+      if (!result.user && !document.cookie.includes("ncr_guest=1")) {
+        const returnTo = encodeURIComponent(window.location.href);
+        window.location.replace(
+          "https://login.networkcommandref.com/?return=" + returnTo
+        );
+      }
+    }).catch(() => {});
+  }
+
+  checkLogin();
+})();
+</script>
+
+<script src="/staging-shared-brand-v1.js?v=3"></script>
+</body></html>
