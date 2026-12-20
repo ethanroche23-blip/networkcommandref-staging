@@ -34,8 +34,8 @@
       </button>
       <div class="nav-dropdown" role="menu">
         <span class="menu-disabled" role="menuitem" aria-disabled="true">Cisco Certifications</span>
-        <a href="https://ccst.networkcommandref.com/" role="menuitem"><strong>CCST</strong></a>
-        <a href="https://ccna.networkcommandref.com/" role="menuitem"><strong>CCNA</strong></a>
+        <a href="https://design.ethanhomelab.com/ccst.html" role="menuitem"><strong>CCST</strong></a>
+        <a href="https://design.ethanhomelab.com/ccna.html" role="menuitem"><strong>CCNA</strong></a>
       </div>
     </div>
 
