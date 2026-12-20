@@ -42,10 +42,10 @@
     <div class="nav-menu">
   <button class="nav-trigger" type="button">About <span>⌄</span></button>
   <div class="nav-dropdown">
-    <a href="https://about.networkcommandref.com/">About Network Command Ref</a>
-    <a href="https://about.networkcommandref.com/privacy.html">Privacy Policy</a>
-    <a href="https://about.networkcommandref.com/terms.html">Terms &amp; Disclaimer</a>
-    <a href="https://about.networkcommandref.com/contact.html">Contact</a>
+    <a href="https://design.ethanhomelab.com/about.html">About Network Command Ref</a>
+    <a href="https://design.ethanhomelab.com/privacy.html">Privacy Policy</a>
+    <a href="https://design.ethanhomelab.com/terms.html">Terms &amp; Disclaimer</a>
+    <a href="https://design.ethanhomelab.com/contact.html">Contact</a>
   </div>
 </div>
   `;
