@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script id="ncr-theme-init">
+(function () {
+  try {
+    var theme = "";
+
+    var cookies = document.cookie.split("; ");
+
+    for (var i = 0; i < cookies.length; i++) {
+      if (cookies[i].indexOf("ncr_theme=") === 0) {
+        theme = cookies[i].split("=")[1];
+        break;
+      }
+    }
+
+    if (!theme) {
+      try {
+        theme = localStorage.getItem("ncr_theme") || "";
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      try {
+        for (var j = 0; j < localStorage.length; j++) {
+          var key = localStorage.key(j);
+
+          if (key && key.indexOf("ncr_theme_user_") === 0) {
+            theme = localStorage.getItem(key) || "";
+            break;
+          }
+        }
+
+        if (!theme && localStorage.getItem("ccst-dark-mode") === "true") {
+          theme = "dark";
+        }
+      } catch (error) {}
+    }
+
+    if (!theme) {
+      for (var k = 0; k < cookies.length; k++) {
+        if (cookies[k].indexOf("ncr_theme_user_") === 0) {
+          theme = cookies[k].split("=")[1];
+          break;
+        }
+      }
+    }
+
+    if (theme === "dark" || theme === "light") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+      );
+    }
+  } catch (error) {}
+})();
+</script>
+
+<style id="ncr-theme-critical">
+html[data-theme="dark"],
+html.dark-mode {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #131f31;
+  --panel2: #1b2b42;
+  --text: #eef5ff;
+  --muted: #aebbd0;
+  --line: #30445e;
+  --accent: #62a5ff;
+}
+
+html[data-theme="dark"] body,
+html.dark-mode body {
+  background: #0b1220 !important;
+  color: #eef5ff !important;
+}
+
+html[data-theme="dark"] .topbar,
+html.dark-mode .topbar {
+  background: #101a2b !important;
+  border-color: #30445e !important;
+  color: #eef5ff !important;
+}
+</style>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network Command Ref</title>
+  <link rel="stylesheet" href="styles.css">
+<script id="networkcommandref-host-routing-v1">
+(function () {
+  const host = window.location.hostname;
+  if (host === "ccna.networkcommandref.com" && ["/", "/index.html"].includes(window.location.pathname)) {
+    window.location.replace("/ccna.html");
+  }
+  if (host === "ccst.networkcommandref.com" && ["/", "/index.html"].includes(window.location.pathname)) {
+    window.location.replace("/ccst.html");
+  }
+})();
+</script>
+<link rel="stylesheet" href="site-ui.css%3Fv=20261218-22.css">
+<link rel="canonical" href="https://networkcommandref.com/">
+<meta name="google-adsense-account" content="ca-pub-4312587790027405">
+<script async
+  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4312587790027405"
+  crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+<a class="brand" href="https://networkcommandref.com/">
+<span class="brand-mark">N</span>
+<span>Network Command Ref</span>
+</a>
+<nav class="topnav" aria-label="Primary navigation">
+<div class="nav-menu">
+<button class="nav-trigger" type="button">Vendors <span>⌄</span></button>
+<div class="nav-dropdown">
+<a href="https://cisco.networkcommandref.com/">Cisco</a>
+<span class="menu-disabled">Fortinet</span>
+</div>
+</div>
+<div class="nav-menu">
+<button class="nav-trigger" type="button">Certifications <span>⌄</span></button>
+<div class="nav-dropdown">
+<span class="menu-disabled">Cisco Certifications</span>
+<a href="index.html">CCST</a>
+<a href="https://ccna.networkcommandref.com/">CCNA</a>
+</div>
+</div>
+<a href="https://networkcommandref.com/#about">About</a>
+</nav>
+</header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">NETWORKING DOCUMENTATION</p>
+      <h1>Find the command.<br><span>Build it with confidence.</span></h1>
+      <p class="hero-copy">Clear, practical references for configuring switches, routers, firewalls, and wireless networks.</p>
+      <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search commands, VLANs, OSPF, ACLs..." autocomplete="off"><kbd>/</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+    </section>
+
+    <section class="section" id="vendors">
+      <div class="section-heading"><div><p class="eyebrow">CISCO</p><h2>Cisco device references</h2></div><a class="text-link" href="https://cisco.networkcommandref.com">View Cisco →</a></div>
+      <div class="topic-grid">
+        <a class="topic-card" href="https://cisco.networkcommandref.com/router.html"><h3>Routers</h3><p>Inter-VLAN routing, OSPF, DHCP, NAT, and interface configuration.</p><span class="topic-link">View router references →</span></a>
+        <a class="topic-card" href="https://cisco.networkcommandref.com/index.html"><h3>Switches</h3><p>VLANs, trunks, EtherChannel, STP, and access-port configuration.</p><span class="topic-link">View switch references →</span></a>
+        <a class="topic-card" href="https://cisco.networkcommandref.com/firewall.html"><h3>Firewalls</h3><p>ACLs, security controls, NAT, and traffic verification.</p><span class="topic-link">View firewall references →</span></a>
+        <a class="topic-card" href="https://cisco.networkcommandref.com/wireless.html"><h3>Wireless</h3><p>Browse Cisco wireless and access-point command references.</p><span class="topic-link">View wireless references →</span></a>
+        <a class="topic-card" href="https://cisco.networkcommandref.com/sdwan.html"><h3>SD-WAN</h3><p>Explore Cisco SD-WAN platforms, overlays, and policies.</p><span class="topic-link">View SD-WAN references →</span></a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow">CERTIFICATIONS</p><h2>Study and practice</h2></div><a class="text-link" href="certifications.html">View certifications →</a></div>
+      <a id="home-progress-link" class="progress-signin" href="https://login.networkcommandref.com/#signin">
+        Sign in to save progress →
+      </a>
+      <div class="topic-grid">
+        <a class="topic-card" href="https://ccna.networkcommandref.com"><h3>CCNA</h3><p>Review networking fundamentals, switching, routing, and troubleshooting.</p><span class="topic-link">View CCNA references →</span></a>
+        <a class="topic-card" href="index.html"><h3>CCST</h3><p>Build practical support skills for entry-level networking work.</p><span class="topic-link">View CCST references →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="about"><span>Network Command Ref</span><span>Clear references for real-world networking.</span>
+<a href="https://login.networkcommandref.com/#signin">Sign in</a>
+<a href="https://login.networkcommandref.com/#signup">Create account</a>
+</footer>
+  <script src="app.js"></script>
+
+<style id="ncr-auth-gate-v1">
+body.ncr-gate-locked{overflow:hidden}
+.ncr-auth-gate{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(15,28,45,.72);
+  backdrop-filter:blur(8px);
+}
+.ncr-auth-gate[hidden]{display:none}
+.ncr-auth-card{
+  width:min(440px,100%);
+  padding:32px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:var(--panel);
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+  text-align:center;
+}
+.ncr-auth-card h2{margin-top:0}
+.ncr-auth-card p{color:var(--muted);line-height:1.6}
+.ncr-auth-card button{
+  width:100%;
+  margin-top:12px;
+  padding:13px 16px;
+  border:0;
+  border-radius:9px;
+  background:var(--accent);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+}
+.ncr-auth-card button.guest{
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--line);
+}
+.ncr-auth-card small{display:block;margin-top:16px;color:var(--muted)}
+</style>
+
+<div id="ncr-auth-gate" class="ncr-auth-gate" hidden>
+  <div class="ncr-auth-card">
+    <p class="eyebrow">NETWORK COMMAND REF</p>
+    <h2>Welcome back</h2>
+    <p>Sign in to save your study progress and quiz results across devices.</p>
+    <button type="button" id="ncr-sign-in">Sign in or create an account</button>
+    <button type="button" class="guest" id="ncr-continue-guest">Continue as guest</button>
+    <small>You can continue without an account. Your local progress will stay on this device.</small>
+  </div>
+</div>
+
+
+<script src="auth.js%3Fv=20261217-4"></script>
+<script id="ncr-auth-gate-script">
+(function () {
+  const gate = document.getElementById("ncr-auth-gate");
+  const signIn = document.getElementById("ncr-sign-in");
+  const guest = document.getElementById("ncr-continue-guest");
+
+  signIn.addEventListener("click", () => {
+    window.location.href = "https://login.networkcommandref.com/#signin";
+  });
+
+  guest.addEventListener("click", () => {
+    sessionStorage.setItem("ncr_guest_mode", "true");
+    gate.hidden = true;
+    document.body.classList.remove("ncr-gate-locked");
+  });
+
+  async function checkAccess() {
+    if (sessionStorage.getItem("ncr_guest_mode") === "true") return;
+
+    try {
+      const result = await NCRAuth.me();
+      if (result.user) return;
+    } catch {
+      // The user can still choose guest access.
+    }
+
+    gate.hidden = false;
+    document.body.classList.add("ncr-gate-locked");
+  }
+
+  checkAccess();
+})();
+</script>
+
+
+<script id="ncr-separated-account-buttons-v1">
+(function () {
+  const signIn = document.getElementById("ncr-sign-in");
+  if (!signIn) return;
+
+  signIn.textContent = "Sign in";
+
+  const create = document.createElement("button");
+  create.type = "button";
+  create.className = "guest";
+  create.textContent = "Create account";
+
+  create.addEventListener("click", () => {
+    window.location.href = "https://login.networkcommandref.com/#signup";
+  });
+
+  signIn.parentNode.insertBefore(create, signIn.nextSibling);
+})();
+</script>
+
+<script src="site-ui.js%3Fv=20261218-21"></script>
+<script src="site-header.js%3Fv=20261218-16"></script>
+
+<script id="ncr-login-subdomain-gate">
+(function () {
+  const hasGuestCookie = document.cookie.includes("ncr_guest=1");
+
+  if (hasGuestCookie) {
+    localStorage.setItem("ncr_guest", "1");
+    return;
+  }
+
+  function checkLogin() {
+    if (!window.NCRAuth) {
+      setTimeout(checkLogin, 200);
+      return;
+    }
+
+    NCRAuth.me().then(result => {
+      if (!result.user && !document.cookie.includes("ncr_guest=1")) {
+        const returnTo = encodeURIComponent(window.location.href);
+        window.location.replace(
+          "https://login.networkcommandref.com/?return=" + returnTo
+        );
+      }
+    }).catch(() => {});
+  }
+
+  checkLogin();
+})();
+</script>
+
+
+<script>
+(async function () {
+  const links = [
+    document.getElementById("home-progress-link"),
+    document.getElementById("ccst-progress-link")
+  ].filter(Boolean);
+
+  if (!links.length || !window.NCRAuth) return;
+
+  try {
+    const result = await NCRAuth.me();
+
+    if (result.user) {
+      links.forEach(link => {
+        link.textContent = "Progress saved to your account";
+        link.removeAttribute("href");
+        link.classList.add("progress-saved");
+      });
+    }
+  } catch {}
+})();
+</script>
+</body>
+</html>
