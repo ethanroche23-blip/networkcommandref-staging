@@ -1136,3 +1136,9 @@ html body .cinematic-footer {
   position: relative !important;
   z-index: 1 !important;
 }
+
+/* Final fix: make the homepage section transparent so Earth is visible */
+html body:has(main.centered-hero) main.cinematic-home.centered-hero {
+  background-color: transparent !important;
+  background-image: none !important;
+}
