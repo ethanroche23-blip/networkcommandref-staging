@@ -30,13 +30,34 @@ jobs:
 
           destination="/var/www/staging-networkcommandref"
 
-          rsync -a \
-            "Shared/css/" \
-            "$destination/"
+          rsync -a "Shared/css/" "$destination/"
+          rsync -a "Shared/js/" "$destination/"
 
-          rsync -a \
-            "Shared/js/" \
-            "$destination/"
+      - name: Publish public pages
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          destination="/var/www/staging-networkcommandref"
+
+          for page in Pages/*.html; do
+            test -f "$page"
+            cp "$page" "$destination/"
+            echo "Published $page"
+          done
+
+      - name: Publish SEO files
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          destination="/var/www/staging-networkcommandref"
+
+          for file in SEO/*; do
+            test -f "$file"
+            cp "$file" "$destination/"
+            echo "Published $file"
+          done
 
       - name: Publish homepage assets
         shell: bash
@@ -167,12 +188,27 @@ jobs:
           test -f "$destination/site-ui.js"
           test -f "$destination/site-header.js"
           test -f "$destination/app.js"
+
+          test -f "$destination/account.html"
+          test -f "$destination/login.html"
+          test -f "$destination/certifications.html"
+          test -f "$destination/ccna.html"
+          test -f "$destination/ccst.html"
+
+          test -f "$destination/ads.txt"
+          test -f "$destination/robots.txt"
+          test -f "$destination/sitemap-about.xml"
+          test -f "$destination/sitemap-ccna.xml"
+          test -f "$destination/sitemap-ccst.xml"
+
           test -f "$destination/about.html"
           test -f "$destination/contact.html"
           test -f "$destination/privacy.html"
           test -f "$destination/terms.html"
+
           test -f "$destination/calculators.html"
           test -f "$destination/cidr.html"
+
           test -f "$destination/cisco/index.html"
           test -f "$destination/cisco/assets/app.js"
 
