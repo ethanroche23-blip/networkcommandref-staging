@@ -26,7 +26,15 @@ jobs:
           cp "Home Page/index.html" \
             /var/www/staging-networkcommandref/index.html
 
+      - name: Publish calculator pages at website root
+        run: |
+          test -f "Calculators/subnet.html"
+          rsync -a \
+            "Calculators/" \
+            /var/www/staging-networkcommandref/
+
       - name: Verify deployment directory
         run: |
           test -f /var/www/staging-networkcommandref/index.html
+          test -f /var/www/staging-networkcommandref/subnet.html
           echo "Staging deployment completed"
