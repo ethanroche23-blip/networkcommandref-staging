@@ -1,3 +1,9 @@
+/*
+  FILE ORGANIZATION
+  Shared site stylesheet.
+  Sections: global defaults, typography, colors, common layout rules, and reusable components.
+*/
+
 :root {
   --bg: #f6f8fb;
   --panel: #ffffff;
