@@ -1,3 +1,9 @@
+/*
+  FILE ORGANIZATION
+  Certification page background stylesheet.
+  Sections: certification page background layers, colors, decorative artwork, and responsive presentation.
+*/
+
 /* Certification page background: fill the viewport without changing homepage/calculators. */
 html,
 body {
