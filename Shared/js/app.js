@@ -1,3 +1,9 @@
+/*
+  FILE ORGANIZATION
+  Shared application script.
+  Sections: shared application startup, common page behavior, and reusable site interactions.
+*/
+
 const commands=[['VLAN configuration','Cisco Switches','https://cisco.networkcommandref.com/#vlan'],['Trunk configuration','Cisco Switches','https://cisco.networkcommandref.com/#trunks'],['Enable SSH','Cisco Security','https://cisco.networkcommandref.com/#ssh'],['EtherChannel','Cisco Switching','https://cisco.networkcommandref.com/#etherchannel'],['STP and PortFast','Cisco Switching','https://cisco.networkcommandref.com/#stp'],['Inter-VLAN routing','Cisco Routing','https://cisco.networkcommandref.com/#routing'],['DHCP pool','Cisco Routing','https://cisco.networkcommandref.com/#dhcp'],['Extended ACL','Cisco Security','https://cisco.networkcommandref.com/#acl'],['FortiGate firewall policy','Fortinet FortiGate','https://fortinet.networkcommandref.com/#policy'],['FortiGate diagnostics','Fortinet FortiGate','https://fortinet.networkcommandref.com/#diagnostics'],['Verify VLANs','Cisco Switches','https://cisco.networkcommandref.com/#verify']];
 const input=document.querySelector('#search'),results=document.querySelector('#search-results');
 if(input){input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();if(!q){results.hidden=true;results.innerHTML='';return}const found=commands.filter(c=>c.join(' ').toLowerCase().includes(q));results.innerHTML=found.length?found.map(c=>`<a href="${c[2]}"><b>${c[0]}</b><small>${c[1]}</small></a>`).join(''):'<div class="no-results">No matching references yet.</div>';results.hidden=false})}
