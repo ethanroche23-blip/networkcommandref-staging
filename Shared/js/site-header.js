@@ -24,7 +24,6 @@
       </button>
       <div class="nav-dropdown" role="menu">
         <a href="https://design.ethanhomelab.com/cisco/index.html" role="menuitem"><strong>Cisco</strong></a>
-        <span class="menu-disabled" role="menuitem" aria-disabled="true">Fortinet</span>
       </div>
     </div>
 
