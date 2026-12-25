@@ -1,7 +1,7 @@
 (function () {
   const destinations = {
     Calculators: "https://design.ethanhomelab.com/calculators.html",
-    Vendors: "https://design.ethanhomelab.com/cisco/index.html",
+    Vendors: "https://design.ethanhomelab.com/cisco/vendors.html",
     Certifications: "https://design.ethanhomelab.com/certifications.html",
     About: "https://design.ethanhomelab.com/about.html"
   };
