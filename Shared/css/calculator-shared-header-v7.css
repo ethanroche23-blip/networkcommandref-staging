@@ -1,3 +1,9 @@
+/*
+  FILE ORGANIZATION
+  Shared calculator header stylesheet.
+  Sections: header layout, navigation triggers, dropdown menus, hover states, and responsive header behavior.
+*/
+
 /* Homepage-matching header only. No homepage body/background rules. */
 .topbar.cinematic-header {
   width: 100% !important;
