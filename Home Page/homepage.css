@@ -1,3 +1,9 @@
+/*
+  FILE ORGANIZATION
+  Homepage visual styling.
+  Sections: page background layers, header styling, hero layout, cards, responsive rules, and decorative effects.
+*/
+
 /* ===== cinematic-homepage-v1.css ===== */
 :root {
   --cin-ink: #f4f8ff;
