@@ -1,3 +1,9 @@
+/*
+  FILE ORGANIZATION
+  Staging calculator header override stylesheet.
+  Sections: staging-specific header alignment, spacing, labels, and dropdown presentation.
+*/
+
 /* Staging calculator header compatibility layer.
    The HTML header itself is copied from calculators.html. These rules only
    neutralize calculator-page CSS that would otherwise alter its appearance. */
