@@ -1,6 +1,6 @@
 /* Match Cisco header to the calculator header */
 header.topbar.cinematic-header {
-  background: rgba(2, 15, 30, 0.72) !important;
+  background: #020f1e !important;
   border-bottom: 1px solid rgba(143, 190, 235, 0.28) !important;
   color: #f4f8ff !important;
 }
