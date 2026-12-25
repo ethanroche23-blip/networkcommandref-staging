@@ -1,6 +1,8 @@
 /* Match Cisco header to the calculator header */
 header.topbar.cinematic-header {
-  background: #020f1e !important;
+  background:
+    radial-gradient(circle at 75% 8%, rgba(16,107,176,.2), transparent 28%),
+    linear-gradient(135deg, #020d18, #041a2d 57%, #020e1b) !important;
   border-bottom: 1px solid rgba(143, 190, 235, 0.28) !important;
   color: #f4f8ff !important;
 }
