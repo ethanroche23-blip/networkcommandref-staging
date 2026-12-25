@@ -1,3 +1,9 @@
+/*
+  FILE ORGANIZATION
+  Shared site-header script.
+  Sections: header creation, navigation menus, dropdown behavior, and shared header interactions.
+*/
+
 (function () {
   const navMarkup = `
     <div class="nav-menu" data-subnet-tool-link>
