@@ -1,3 +1,9 @@
+/*
+  FILE ORGANIZATION
+  Shared interface script.
+  Sections: menu controls, theme behavior, search interactions, and reusable UI events.
+*/
+
 (function () {
   function themeKey(email) {
     return "ncr_theme_user_" + email.toLowerCase();
