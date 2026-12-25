@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Networking References · Network Command Ref</title>
+
+  <meta
+    name="description"
+    content="Cisco networking references, commands, and practical device guides."
+  >
+
+  <!-- Shared page styling -->
+  <link rel="stylesheet" href="/calculator-directory-v1.css">
+  <link rel="stylesheet" href="/certification-background-v3.css">
+  <link rel="stylesheet" href="/calculator-shared-header-v7.css">
+</head>
+
+<body>
+  <!-- Shared site header -->
+  <header class="topbar cinematic-header">
+    <a
+      class="brand"
+      href="/"
+      aria-label="Network Command Reference"
+    >
+      <span class="brand-network-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 42" role="img">
+          <path d="M24 7 8 34M24 7l16 27M8 34h32" />
+          <circle cx="24" cy="7" r="5" />
+          <circle cx="8" cy="34" r="5" />
+          <circle cx="40" cy="34" r="5" />
+        </svg>
+      </span>
+
+      <span class="brand-wordmark">
+        Network Command <em>Reference</em>
+      </span>
+    </a>
+
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="/calculators.html">Calculators</a>
+      <a href="/vendors.html" aria-current="page">Vendors</a>
+      <a href="/certifications.html">Certifications</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </header>
+
+  <!-- Main vendor directory -->
+  <main class="directory-main">
+    <section class="directory-intro">
+      <p class="eyebrow">NETWORK COMMAND REFERENCE</p>
+
+      <h1>
+        Networking <span>References</span>
+      </h1>
+
+      <p class="intro-copy">
+        Explore vendor-specific networking references and command guides.
+      </p>
+
+      <!-- Vendor search -->
+      <input
+        id="vendor-search"
+        class="tool-search"
+        type="search"
+        placeholder="Search vendors"
+        aria-label="Search vendors"
+      >
+    </section>
+
+    <!-- Cisco vendor section -->
+    <section
+      class="tool-section"
+      aria-labelledby="cisco-references-title"
+    >
+      <div class="section-heading">
+        <h2 id="cisco-references-title">Cisco references</h2>
+        <span>01</span>
+      </div>
+
+      <div class="vendor-grid">
+        <!-- Card 01: Cisco -->
+        <a
+          class="vendor-card featured"
+          href="/cisco/index.html"
+          data-search="cisco networking references routers switches firewalls wireless sd-wan"
+        >
+          <span class="vendor-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <rect x="8" y="17" width="32" height="18" rx="4" />
+              <path d="M15 24h8M15 29h5M32 24h1M37 24h1" />
+              <path d="M24 17V9M24 9H14M24 9h10" />
+              <circle cx="14" cy="9" r="3" />
+              <circle cx="34" cy="9" r="3" />
+            </svg>
+          </span>
+
+          <span>
+            <strong>Cisco</strong>
+
+            <small>
+              Routers, switches, firewalls,<br>
+              wireless, and SD-WAN
+            </small>
+          </span>
+
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <p id="vendor-no-results" hidden>
+        No vendors found.
+      </p>
+    </section>
+  </main>
+
+  <!-- Shared scripts -->
+  <script src="/site-ui.js"></script>
+  <script src="/site-header.js"></script>
+  <script src="/staging-topnav-destinations-v25.js"></script>
+  <script src="/staging-remove-fortinet-v29.js"></script>
+  <script src="/staging-shared-brand-v1.js"></script>
+
+  <!-- Vendor search behavior -->
+  <script>
+    const searchInput = document.getElementById("vendor-search");
+    const vendorCards = document.querySelectorAll(".vendor-card");
+    const noResults = document.getElementById("vendor-no-results");
+
+    searchInput?.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCards = 0;
+
+      vendorCards.forEach((card) => {
+        const searchableText = (
+          card.dataset.search +
+          " " +
+          card.textContent
+        ).toLowerCase();
+
+        const shouldShow =
+          query === "" || searchableText.includes(query);
+
+        card.hidden = !shouldShow;
+
+        if (shouldShow) {
+          visibleCards++;
+        }
+      });
+
+      noResults.hidden = visibleCards !== 0;
+    });
+  </script>
+</body>
+</html>
