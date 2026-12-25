@@ -57,7 +57,7 @@
   }
 
   document.querySelectorAll(".brand").forEach(brand => {
-    brand.href = "https://networkcommandref.com/";
+    brand.href = "https://design.ethanhomelab.com/";
   });
 
   document.querySelectorAll(".topnav").forEach(nav => {
