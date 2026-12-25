@@ -1,0 +1,8 @@
+/* CCST header: matches the calculator header tint */
+.topbar.cinematic-header {
+  background:
+    radial-gradient(circle at 75% 8%, rgba(16, 107, 176, .2), transparent 28%),
+    linear-gradient(135deg, #020d18, #041a2d 57%, #020e1b) !important;
+
+  border-bottom: 1px solid rgba(96, 191, 255, .22) !important;
+}
