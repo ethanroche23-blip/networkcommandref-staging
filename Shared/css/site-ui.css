@@ -1,3 +1,9 @@
+/*
+  FILE ORGANIZATION
+  Shared interface stylesheet.
+  Sections: navigation, menus, buttons, controls, account UI, and responsive interface rules.
+*/
+
 .site-account-menu{position:relative;margin-left:20px}
 .site-account-trigger{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);padding:8px 12px;cursor:pointer;font-weight:700}
 .site-account-trigger svg{width:19px;height:19px}
