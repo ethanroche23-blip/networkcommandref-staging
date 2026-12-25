@@ -1,3 +1,9 @@
+/*
+  FILE ORGANIZATION
+  Shared authentication script.
+  Sections: account state, sign-in behavior, authentication checks, and user-session handling.
+*/
+
 
 const NCR_API = "https://networkcommandref.com/api";
 
