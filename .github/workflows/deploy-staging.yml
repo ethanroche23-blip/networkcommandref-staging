@@ -1,38 +1,215 @@
-(function () {
-  const destinations = {
-    Calculators: "https://design.ethanhomelab.com/calculators.html",
+name: Deploy staging website
 
-    // Vendors now opens the vendor reference landing page.
-    Vendors: "https://design.ethanhomelab.com/cisco/vendors.html",
+on:
+  push:
+    branches:
+      - main
 
-    Certifications: "https://design.ethanhomelab.com/certifications.html",
-    About: "https://design.ethanhomelab.com/about.html"
-  };
+jobs:
+  deploy:
+    runs-on: self-hosted
 
-  document.addEventListener(
-    "click",
-    function (event) {
-      const trigger = event.target.closest?.(".nav-trigger");
+    steps:
+      - name: Download repository code
+        uses: actions/checkout@v4
 
-      if (!trigger) {
-        return;
-      }
+      - name: Deploy repository files
+        shell: bash
+        run: |
+          set -Eeuo pipefail
 
-      const label = trigger.textContent
-        .replace("⌄", "")
-        .trim();
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='.github' \
+            ./ /var/www/staging-networkcommandref/
 
-      const destination = destinations[label];
+      - name: Publish shared website assets
+        shell: bash
+        run: |
+          set -Eeuo pipefail
 
-      if (!destination) {
-        return;
-      }
+          destination="/var/www/staging-networkcommandref"
 
-      event.preventDefault();
-      event.stopImmediatePropagation();
+          rsync -a "Shared/css/" "$destination/"
+          rsync -a "Shared/js/" "$destination/"
 
-      window.location.href = destination;
-    },
-    true
-  );
-})();
+      - name: Publish public pages
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          destination="/var/www/staging-networkcommandref"
+
+          for page in Pages/*.html; do
+            test -f "$page"
+            cp "$page" "$destination/"
+            echo "Published $page"
+          done
+
+      - name: Publish SEO files
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          destination="/var/www/staging-networkcommandref"
+
+          for file in SEO/*; do
+            test -f "$file"
+            cp "$file" "$destination/"
+            echo "Published $file"
+          done
+
+      - name: Publish homepage assets
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          rsync -a \
+            --exclude='index.html' \
+            "Home Page/" \
+            /var/www/staging-networkcommandref/
+
+      - name: Publish homepage
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          test -f "Home Page/index.html"
+
+          cp "Home Page/index.html" \
+            /var/www/staging-networkcommandref/index.html
+
+      - name: Publish About pages
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          destination="/var/www/staging-networkcommandref"
+
+          publish() {
+            output="$1"
+            source="$2"
+
+            test -f "$source"
+            cp "$source" "$destination/$output"
+
+            echo "Published $source as $output"
+          }
+
+          publish about.html \
+            "About/about.html"
+
+          publish contact.html \
+            "About/contact.html"
+
+          publish privacy.html \
+            "About/privacy.html"
+
+          publish terms.html \
+            "About/terms.html"
+
+      - name: Publish calculator pages
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          destination="/var/www/staging-networkcommandref"
+
+          publish() {
+            output="$1"
+            source="$2"
+
+            test -f "$source"
+            cp "$source" "$destination/$output"
+
+            echo "Published $source as $output"
+          }
+
+          publish calculators.html \
+            "Calculators/Calculators.html"
+
+          publish subnet.html \
+            "Calculators/IPv4 & IPv6 Subnet Calculator.html"
+
+          publish wildcard.html \
+            "Calculators/Wildcard Mask Calculator.html"
+
+          publish cidr.html \
+            "Calculators/CIDR Range Calculator.html"
+
+          publish vlsm.html \
+            "Calculators/VLSM Calculator.html"
+
+          publish compare.html \
+            "Calculators/Subnet Comparison Tool.html"
+
+          publish ipv6.html \
+            "Calculators/IPv6 Compressor-Expander.html"
+
+          publish binary.html \
+            "Calculators/IPv4 Binary Calculator.html"
+
+          publish vlan.html \
+            "Calculators/VLAN Calculator.html"
+
+          publish bandwidth.html \
+            "Calculators/Bandwidth Calculator.html"
+
+          publish ports.html \
+            "Calculators/TCP-UDP Port Referene.html"
+
+          publish acl.html \
+            "Calculators/Cisco ACL Calculator.html"
+
+      - name: Publish Cisco vendor section
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          test -f "Vendors/Cisco/index.html"
+          test -f "Shared/js/app.js"
+          test -f "Shared/js/auth.js"
+
+          mkdir -p /var/www/staging-networkcommandref/cisco
+
+          rsync -a --delete \
+            "Vendors/Cisco/" \
+            /var/www/staging-networkcommandref/cisco/
+
+      - name: Verify deployment
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          destination="/var/www/staging-networkcommandref"
+
+          test -f "$destination/index.html"
+          test -f "$destination/styles.css"
+          test -f "$destination/site-ui.css"
+          test -f "$destination/site-ui.js"
+          test -f "$destination/site-header.js"
+          test -f "$destination/app.js"
+
+          test -f "$destination/account.html"
+          test -f "$destination/login.html"
+          test -f "$destination/certifications.html"
+          test -f "$destination/ccna.html"
+          test -f "$destination/ccst.html"
+
+          test -f "$destination/ads.txt"
+          test -f "$destination/robots.txt"
+          test -f "$destination/sitemap-about.xml"
+          test -f "$destination/sitemap-ccna.xml"
+          test -f "$destination/sitemap-ccst.xml"
+
+          test -f "$destination/about.html"
+          test -f "$destination/contact.html"
+          test -f "$destination/privacy.html"
+          test -f "$destination/terms.html"
+
+          test -f "$destination/calculators.html"
+          test -f "$destination/cidr.html"
+
+          test -f "$destination/cisco/index.html"
+
+          echo "Staging deployment completed successfully"
