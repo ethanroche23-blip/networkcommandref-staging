@@ -9,9 +9,15 @@ html {
 }
 
 .calculator-stage {
-  position: relative;
-  min-height: auto;
-  padding-bottom: clamp(64px, 10vh, 140px);
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1 !important;
+  min-height: 100svh !important;
+  padding: 24px 0 80px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  background: #f7f9fc !important;
+  scroll-snap-align: start;
 }
 
 /* Remove the previous sticky behavior. */
@@ -21,11 +27,13 @@ html {
 
 /* The description replaces the calculator as the next section. */
 .calculator-stage + .tool-info {
-  position: relative;
-  min-height: 100svh;
-  padding-top: clamp(70px, 12vh, 150px);
+  position: relative !important;
+  z-index: 2 !important;
+  min-height: 100svh !important;
+  margin: 0 !important;
+  padding: clamp(70px, 12vh, 150px) 24px !important;
+  background: #ffffff !important;
   scroll-snap-align: start;
-  scroll-margin-top: 0;
 }
 
 /* Add a subtle separation between the two sections. */
