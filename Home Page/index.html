@@ -119,6 +119,48 @@ header.topbar.cinematic-header .nav-trigger > span {
 }
 </style>
 
+
+<style id="homepage-reference-header-fix">
+/* Match the homepage header to the reference design */
+header.topbar.cinematic-header {
+  background:
+    radial-gradient(circle at 75% 8%, rgba(16, 107, 176, 0.20), transparent 28%),
+    linear-gradient(135deg, #020d18, #041a2d 57%, #020e1b) !important;
+  border-bottom: 1px solid rgba(143, 190, 235, 0.28) !important;
+  color: #f4f8ff !important;
+}
+
+header.topbar.cinematic-header .brand,
+header.topbar.cinematic-header .brand-wordmark,
+header.topbar.cinematic-header .topnav a,
+header.topbar.cinematic-header .nav-trigger {
+  color: #f4f8ff !important;
+}
+
+header.topbar.cinematic-header .brand em {
+  color: #45baff !important;
+}
+
+/* Vertical divider between the network icon and wordmark */
+header.topbar.cinematic-header .brand-network-icon {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding-right: 20px !important;
+  margin-right: 20px !important;
+}
+
+header.topbar.cinematic-header .brand-network-icon::after {
+  content: "" !important;
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  width: 2px !important;
+  height: 38px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+</style>
+
 </head>
 
   <body>
