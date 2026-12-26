@@ -68,6 +68,14 @@ html body header.topbar.cinematic-header {
   -webkit-backdrop-filter: none !important;
 }
 </style>
+<style id="ncr-homepage-remove-logo-divider">
+html[data-theme="light"] body header.topbar.cinematic-header .brand-network-icon::after,
+html[data-theme="dark"] body header.topbar.cinematic-header .brand-network-icon::after,
+html body header.topbar.cinematic-header .brand-network-icon::after {
+  content: none !important;
+  display: none !important;
+}
+</style>
 </head>
 
   <body>
