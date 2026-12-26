@@ -1,42 +1,55 @@
 /*
-  Sticky calculator transition
-  Keeps the interactive calculator visible while the page
-  transitions into the educational description below it.
+  Calculator-to-description section transition
+  The calculator finishes normally, then the description
+  becomes the next scroll section.
 */
+
+html {
+  scroll-snap-type: y proximity;
+}
 
 .calculator-stage {
   position: relative;
-  min-height: calc(100vh - 120px);
-  padding-bottom: 32px;
+  min-height: auto;
+  padding-bottom: clamp(64px, 10vh, 140px);
 }
 
+/* Remove the previous sticky behavior. */
 .calculator-stage > .tool-card {
-  position: sticky;
-  top: 24px;
-  z-index: 2;
+  position: static;
 }
 
-/*
-  The description sits above the transition area
-  when it begins to replace the calculator.
-*/
+/* The description replaces the calculator as the next section. */
 .calculator-stage + .tool-info {
   position: relative;
-  z-index: 3;
-  scroll-margin-top: 24px;
+  min-height: 100svh;
+  padding-top: clamp(70px, 12vh, 150px);
+  scroll-snap-align: start;
+  scroll-margin-top: 0;
 }
 
-/*
-  Disable sticky behavior on smaller screens
-  so the calculator remains comfortable to use.
-*/
+/* Add a subtle separation between the two sections. */
+.calculator-stage + .tool-info::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-bottom: clamp(48px, 8vh, 100px);
+  background: rgba(23, 35, 52, .14);
+}
+
+/* Keep normal scrolling on smaller screens. */
 @media (max-width: 760px) {
-  .calculator-stage {
-    min-height: auto;
-    padding-bottom: 0;
+  html {
+    scroll-snap-type: none;
   }
 
-  .calculator-stage > .tool-card {
-    position: static;
+  .calculator-stage {
+    padding-bottom: 48px;
+  }
+
+  .calculator-stage + .tool-info {
+    min-height: auto;
+    padding-top: 48px;
   }
 }
