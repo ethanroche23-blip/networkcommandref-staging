@@ -1610,3 +1610,22 @@ html body .cinematic-header .brand-network-icon::after {
   background: rgba(255, 255, 255, 0.92) !important;
   pointer-events: none !important;
 }
+
+
+/* ===== homepage-solid-header-v1.css ===== */
+/* Match the homepage header exactly to the calculator pages. */
+
+html body .cinematic-header {
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  min-height: 120px !important;
+  height: 120px !important;
+  box-sizing: border-box !important;
+  background: rgb(3, 19, 33) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
