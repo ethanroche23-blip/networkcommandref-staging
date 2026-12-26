@@ -108,6 +108,53 @@ button{padding:13px 18px;border:0;border-radius:8px;background:var(--accent);col
 </style>
     <link rel="stylesheet" href="/calculator-shared-header-v7.css?v=exact-header-v4">
     <link rel="stylesheet" href="/staging-calculator-header-exact-v1.css?v=nav-arrows-v13">
+<style id="ncr-calculator-scroll-fix">
+html {
+  scroll-snap-type: none !important;
+}
+
+.calculator-stage {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1 !important;
+  min-height: 100svh !important;
+  padding: 24px 0 80px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  background: #f7f9fc !important;
+}
+
+.calculator-stage > .tool-card {
+  position: static !important;
+  width: 100% !important;
+}
+
+.calculator-stage + .tool-info {
+  position: relative !important;
+  z-index: 2 !important;
+  min-height: 100svh !important;
+  margin: 0 !important;
+  padding: 72px 24px 100px !important;
+  background: #ffffff !important;
+}
+
+.calculator-stage + .tool-info::before {
+  display: none !important;
+}
+
+ (max-width: 760px) {
+  .calculator-stage {
+    position: relative !important;
+    min-height: auto !important;
+    padding-bottom: 48px !important;
+  }
+
+  .calculator-stage + .tool-info {
+    min-height: auto !important;
+    padding: 48px 20px 80px !important;
+  }
+}
+</style>
 </head>
 <body class="staging-calculator-page">  <header class="topbar cinematic-header">
     <a class="brand" href="https://design.ethanhomelab.com" aria-label="Network Command Reference"><span class="brand-network-icon" aria-hidden="true">
@@ -133,6 +180,7 @@ button{padding:13px 18px;border:0;border-radius:8px;background:var(--accent);col
 <p class="eyebrow">NETWORKING TOOLS</p>
 <h1>VLAN calculator.</h1>
 <p>Check VLAN IDs and view their decimal, hexadecimal, binary, and standard ranges.</p>
+<div class="calculator-stage">
 
 <section class="tool-card">
 <div class="form">
@@ -144,6 +192,7 @@ button{padding:13px 18px;border:0;border-radius:8px;background:var(--accent);col
 <p id="error" class="error"></p>
 <div id="results" class="results"></div>
 </section>
+</div>
 
 <section class="tool-card tool-info">
 <h2>What VLANs do</h2>
