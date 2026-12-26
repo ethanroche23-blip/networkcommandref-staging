@@ -76,6 +76,45 @@ html body header.topbar.cinematic-header .brand-network-icon::after {
   display: none !important;
 }
 </style>
+<style id="ncr-homepage-header-exact-final">
+html[data-theme="light"] body header.topbar.cinematic-header,
+html[data-theme="dark"] body header.topbar.cinematic-header,
+html body header.topbar.cinematic-header {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 20 !important;
+  width: 100vw !important;
+  max-width: none !important;
+  min-height: 120px !important;
+  height: 120px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 max(24px, calc((100vw - 1300px) / 2)) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 34px !important;
+  background: #031321 !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #f4f8ff !important;
+  font: 16px Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  line-height: normal !important;
+}
+
+html body header.topbar.cinematic-header .brand {
+  font: 16px Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-weight: 400 !important;
+  color: #f4f8ff !important;
+}
+
+html body header.topbar.cinematic-header .brand-network-icon::after {
+  content: none !important;
+  display: none !important;
+}
+</style>
 </head>
 
   <body>
