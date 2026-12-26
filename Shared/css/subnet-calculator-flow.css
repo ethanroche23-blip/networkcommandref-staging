@@ -1,0 +1,42 @@
+/*
+  Sticky calculator transition
+  Keeps the interactive calculator visible while the page
+  transitions into the educational description below it.
+*/
+
+.calculator-stage {
+  position: relative;
+  min-height: calc(100vh - 120px);
+  padding-bottom: 32px;
+}
+
+.calculator-stage > .tool-card {
+  position: sticky;
+  top: 24px;
+  z-index: 2;
+}
+
+/*
+  The description sits above the transition area
+  when it begins to replace the calculator.
+*/
+.calculator-stage + .tool-info {
+  position: relative;
+  z-index: 3;
+  scroll-margin-top: 24px;
+}
+
+/*
+  Disable sticky behavior on smaller screens
+  so the calculator remains comfortable to use.
+*/
+@media (max-width: 760px) {
+  .calculator-stage {
+    min-height: auto;
+    padding-bottom: 0;
+  }
+
+  .calculator-stage > .tool-card {
+    position: static;
+  }
+}
