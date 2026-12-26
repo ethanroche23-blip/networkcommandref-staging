@@ -53,3 +53,53 @@ html {
     padding-top: 48px;
   }
 }
+
+
+/* Final pinned calculator-to-description transition */
+html {
+  scroll-snap-type: y mandatory;
+}
+
+.calculator-stage {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1 !important;
+  min-height: 100svh !important;
+  padding: 24px 0 80px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  background: #f7f9fc !important;
+  scroll-snap-align: start;
+}
+
+.calculator-stage > .tool-card {
+  position: static !important;
+  width: 100% !important;
+}
+
+.calculator-stage + .tool-info {
+  position: relative !important;
+  z-index: 2 !important;
+  min-height: 100svh !important;
+  margin: 0 !important;
+  padding: clamp(70px, 12vh, 150px) 24px !important;
+  background: #ffffff !important;
+  scroll-snap-align: start;
+}
+
+ (max-width: 760px) {
+  html {
+    scroll-snap-type: none;
+  }
+
+  .calculator-stage {
+    position: relative !important;
+    min-height: auto !important;
+    padding-bottom: 48px !important;
+  }
+
+  .calculator-stage + .tool-info {
+    min-height: auto !important;
+    padding-top: 48px !important;
+  }
+}
