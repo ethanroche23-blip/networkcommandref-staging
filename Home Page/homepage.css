@@ -1629,3 +1629,22 @@ html body .cinematic-header {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+
+/* ===== homepage-solid-dark-blue-v2.css ===== */
+/* Solid dark-blue header matching the calculator pages. */
+
+html body .cinematic-header {
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  min-height: 120px !important;
+  height: 120px !important;
+  box-sizing: border-box !important;
+  background: #031321 !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
